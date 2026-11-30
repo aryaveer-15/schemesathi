@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { createRequire } from 'node:module';
+import { dictionaries, languages } from '../src/locales/index.js';
 
 const require = createRequire(import.meta.url);
 const legacy = require('../../server/legacyEligibilityChecks.js');
@@ -116,3 +117,53 @@ test('numeric uncertainty reaches only the matcher and keeps public access separ
   await expect(page.getByText('Ask at a Bank Mitra outlet.')).toBeVisible();
   expect(writes[1]).toEqual({ answers: {}, profile: { age: 22, bankAccount: 'no' } });
 });
+
+for (const { code, direction } of languages) {
+  test(code + ' running count fits at 360 px and updates only on submission', async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 800 });
+    await page.addInitScript((lang) => localStorage.setItem('schemesathi.language', lang), code);
+    await page.route('**/api/auth/session', (route) => route.fulfill({ json: { user: { name: 'Test resident' } } }));
+    const plan = questionnaire.filter(({ slug }) => ['pmjjby', 'pm-surya-ghar'].includes(slug));
+    await page.route('**/api/eligibility/questionnaire', (route) => route.fulfill({ json: plan }));
+    const writes = [];
+    page.on('request', (request) => {
+      if (request.method() !== 'GET') writes.push(request.url());
+    });
+    await page.goto('/my-schemes');
+    const panel = page.locator('.running-match-count');
+    const live = page.locator('.eligibility-wizard [role="status"]');
+    const next = page.getByRole('button', { name: dictionaries[code].nextQuestion });
+    const digits = (value) => new Intl.NumberFormat(code).format(value);
+    const expected = (likely, possible) =>
+      'Match preview. Likely matches: ' + digits(likely) + '. Possible, needs checking: ' + digits(possible) + '.';
+    const before = await page.evaluate(() => JSON.stringify([localStorage, sessionStorage, location.href]));
+    await expect(page.locator('html')).toHaveAttribute('dir', direction ?? 'ltr');
+    await expect(panel).toBeHidden();
+    await expect(live).toBeEmpty();
+    await page.getByRole('spinbutton').fill('32');
+    await next.click();
+    await page.locator('.eligibility-form select').selectOption('yes');
+    await next.click();
+    await page.locator('.eligibility-form select').selectOption('yes');
+    await next.click();
+    await expect(panel).toBeHidden();
+    const reserved = (await panel.boundingBox()).height;
+    await page.locator('.eligibility-form select').selectOption('unknown');
+    await expect(live).toBeEmpty();
+    await next.click();
+    await expect(panel).toBeVisible();
+    await expect(live).toHaveText(expected(0, 2));
+    expect((await panel.boundingBox()).height).toBe(reserved);
+    expect(await panel.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+
+    await page.getByRole('button', { name: dictionaries[code].previousQuestion }).click();
+    await page.locator('.eligibility-form select').selectOption('yes');
+    await expect(live).toHaveText(expected(0, 2));
+    await next.click();
+    await expect(live).toHaveText(expected(1, 1));
+    const after = await page.evaluate(() => JSON.stringify([localStorage, sessionStorage, location.href]));
+    expect(after).toBe(before);
+    expect(writes).toEqual([]);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
+  });
+}

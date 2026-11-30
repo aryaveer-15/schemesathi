@@ -780,3 +780,23 @@ summary:active { color: var(--violet-active); }
 
   .eligibility-result .match-result-card { break-inside: avoid; }
 }
+
+.running-match-count {
+  border-block-start: var(--rule) solid var(--divider);
+  margin-block-start: var(--space-4);
+  padding-block-start: var(--space-3);
+}
+
+.running-match-count[hidden] { display: block; visibility: hidden; }
+.running-match-count dl {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(3ch, max-content);
+  gap: var(--space-1) var(--space-3);
+  margin-block: var(--space-2);
+}
+.running-match-count dd {
+  margin: 0;
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+.running-match-count p { margin-block-end: 0; }

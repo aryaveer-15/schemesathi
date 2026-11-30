@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { eligibilityText, schemeScopeKey } from './eligibilityContent';
-import { entryTitle, matcherInputs, questionLabel, questionReviewKey, remainingQuestions, replayAnswers } from './questionnaire';
+import { entryTitle, matcherInputs, questionLabel, questionReviewKey, remainingQuestions, replayAnswers, runningMatches } from './questionnaire';
 import { schemeQuestionSources } from './schemeQuestionSources';
 import EligibilityResults from './EligibilityResults';
+import RunningMatchCount from './RunningMatchCount';
 import ReviewText from './ReviewText';
 import TranslationNotice from './TranslationNotice';
 import { useLang } from './useLang';
@@ -17,6 +18,7 @@ export default function EligibilityQuestionnaire({ entries, requestedScheme, onC
   const [invalid, setInvalid] = useState(false);
   const [failed, setFailed] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [preview, setPreview] = useState(null);
   const [result, setResult] = useState(null);
   const heading = useRef(null);
   const input = useRef(null);
@@ -56,12 +58,19 @@ export default function EligibilityQuestionnaire({ entries, requestedScheme, onC
     }
   }
 
+  function updatePreview(path, uncertain = false) {
+    if (single) return;
+    setPreview((previous) => runningMatches(entries, path, requestedScheme,
+      uncertain ? previous?.likely ?? new Set() : undefined));
+  }
+
   function advance(event, finish = false) {
     event.preventDefault();
     const value = isNumber && draft !== 'unknown' && draft !== '' ? Number(draft) : draft;
     if (value === '' && finish && index > 0) {
       const prefix = records.slice(0, index);
       setRecords(prefix);
+      updatePreview(prefix, true);
       showResults(prefix);
       return;
     }
@@ -73,6 +82,7 @@ export default function EligibilityQuestionnaire({ entries, requestedScheme, onC
     const prefix = [...records.slice(0, index), { ...current, value }];
     const path = replayAnswers(entries, prefix, records.slice(index + 1), single, requestedScheme);
     setRecords(path);
+    updatePreview(path, value === 'unknown');
     if (finish || (!path[index + 1] && remainingQuestions(entries, path, single, requestedScheme).length === 0)) {
       showResults(path);
       return;
@@ -146,6 +156,7 @@ export default function EligibilityQuestionnaire({ entries, requestedScheme, onC
           )}
         </div>
       </fieldset>
+      {!single && <RunningMatchCount preview={preview} />}
     </form>
   );
 }

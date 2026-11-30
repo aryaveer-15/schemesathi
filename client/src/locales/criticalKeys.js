@@ -23,6 +23,7 @@ export const criticalKeys = new Set([
   'ageAtLeast', 'ageRange', 'ageRequired', 'authorityReviewReason',
   'disclaimer', 'documentChecklist', 'documentFallback', 'documentSource',
   'eligibilitySource', 'expectedAnswer', 'familyException', 'healthScope', 'helpApplyAnswer',
+  'matchPreviewTitle', 'matchPreviewLikely', 'matchPreviewPossible', 'matchPreviewHint', 'matchPreviewAnnouncement',
   'housingScope', 'howToGetBenefit', 'howToVerifyScheme', 'likelyMatches', 'matchCoverage', 'matched',
   'matchedCheck', 'missingReason', 'notMatched', 'officialCheck', 'pensionScope',
   'possibleMatches', 'preliminaryResultNotice', 'profileAge', 'profileArea', 'profileDebit', 'profileIncome',
