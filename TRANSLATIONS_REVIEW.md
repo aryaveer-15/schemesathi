@@ -647,3 +647,18 @@ All 288 entries below are new or revised interface copy. Eligibility-critical co
 | Validation | Application errors use local interface copy. The browser controls the language of its own form-validation messages. API error strings remain English for non-browser clients. |
 | Fonts and layout | Script stacks use device fonts such as Noto and Nirmala UI. Devices without the relevant fonts may use a different typeface or lack glyphs. Chromium checks cover 360 px, including Urdu right-to-left layout. Physical low-end Android devices, larger system font settings, and native select popups remain unverified. Very long selected scheme names may be abbreviated by the native control, with the name also shown above the question. |
 | Preference | Storage is browser- and origin-specific. Clearing site data or disabling browser storage returns the visitor to English. Shared devices retain the last chosen language code. |
+
+## Pass 17 staged questionnaire copy
+
+These eight keys are included in the translation export. The English source stays visible until a reviewer approves the exact text for that language.
+
+| Key | English text |
+| --- | --- |
+| basicQuestionsProgress | Basic questions, step {current} of {total} |
+| extraQuestionsProgress | Extra question {current} of {total} |
+| basicMatchesNotice | These are preliminary matches based on your basic answers so far. More answers help narrow the list. |
+| narrowMatches | Narrow down my matches |
+| chooseMatchCategories | Choose what you need |
+| chooseMatchCategoriesHint | Choose one or more categories for extra questions. |
+| reviewMoreQuestions | Start extra questions |
+| basicMatchesReady | Ready to see your matches |

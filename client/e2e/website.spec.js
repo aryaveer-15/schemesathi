@@ -173,10 +173,17 @@ test('registration opens the match questionnaire', async ({ page }) => {
     return { ...entry, criteria: Object.fromEntries(keys.map((key) => [key, entry.criteria[key]])) };
   });
   await page.route('**/api/eligibility/questionnaire', (route) => route.fulfill({ json: plan }));
+  let submissions = 0;
   await page.route('**/api/eligibility/matches', async (route) => {
     expect(await route.request().headerValue('cookie')).toContain('schemesathi_session=demo-token');
     expect(route.request().headers().authorization).toBeUndefined();
     expect(await page.evaluate(() => JSON.stringify([localStorage, sessionStorage, location.href, document.cookie]))).not.toContain('demo-token');
+    if (++submissions === 1) {
+      const { profile } = route.request().postDataJSON();
+      expect(profile).toEqual({ age: 34, citizen: 'yes', savings: 'yes', autoDebit: 'yes', minorAge: 12 });
+      await route.fulfill({ json: { results: [] } });
+      return;
+    }
     expect(route.request().postDataJSON()).toEqual({
       answers: {},
       profile: {
@@ -222,18 +229,30 @@ test('registration opens the match questionnaire', async ({ page }) => {
   await page.getByLabel('Password', { exact: true }).fill('example-password');
   await page.getByRole('button', { name: 'Register', exact: true }).click();
   await expect(page).toHaveURL(/\/my-schemes\?scheme=pm-matru-vandana$/);
+  await expect(page.locator('#question-progress')).toHaveText('Basic questions, step 1 of 5');
   for (const label of [
-    /first living child/, 'Age in completed years', 'Are you an Indian citizen?',
+    'Age in completed years', 'Are you an Indian citizen?',
     /personal savings account/, /willing to pay the insurance premium/,
-    /residential grid connection/, 'Age of the child being checked, in completed years',
   ]) {
     const input = page.locator('form').getByLabel(label);
-    if (await input.getAttribute('type') === 'number') await input.fill(label === 'Age in completed years' ? '34' : '12');
+    if (await input.getAttribute('type') === 'number') await input.fill('34');
     else await input.selectOption('yes');
     await page.getByRole('button', { name: 'Next' }).click();
   }
-  await page.getByLabel(/confirmed that your household is on the approved PMAY-G/).selectOption('unknown');
+  await page.getByLabel('Age of the child being checked, in completed years').fill('12');
   await page.getByRole('button', { name: 'Show my matches' }).click();
+  await page.getByRole('button', { name: 'Narrow down my matches' }).click();
+  for (const category of ['energy', 'housing', 'women']) {
+    await page.getByRole('checkbox', { name: dictionaries.en[category] }).check();
+  }
+  await page.getByRole('button', { name: 'Start extra questions' }).click();
+  for (let step = 0; step < 3; step++) {
+    const title = await page.locator('#question-heading').innerText();
+    const value = /confirmed that your household is on the approved PMAY-G/.test(title) ? 'unknown' : 'yes';
+    expect(title).toMatch(/first living child|residential grid connection|confirmed that your household is on the approved PMAY-G/);
+    await page.locator('.eligibility-form select').selectOption(value);
+    await page.locator('form button[type=submit]').click();
+  }
   await expect(page.getByRole('heading', { name: 'Possible matches, needs verification' })).toBeVisible();
   await expect(page.getByText('Ask your Gram Panchayat to check the beneficiary list.')).toBeVisible();
   await expect(page.getByText('Ask your participating bank or post office for the enrolment form.')).toBeVisible();

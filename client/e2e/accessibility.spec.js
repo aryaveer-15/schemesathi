@@ -69,6 +69,13 @@ for (const code of ['en', 'hi', 'ur']) {
     await page.getByRole('button', { name: copy.showMatches }).click();
     await expect(page.getByRole('heading', { name: copy.eligibilityResults })).toBeFocused();
     await audit(page, '/my-schemes results');
+    await page.getByRole('button', { name: 'Narrow down my matches' }).click();
+    await expect(page.getByRole('heading', { name: 'Choose what you need' })).toBeFocused();
+    await audit(page, '/my-schemes categories');
+    await page.getByRole('checkbox', { name: copy[plan.find(({ slug }) => slug === 'pmjdy').category] }).check();
+    await page.getByRole('button', { name: 'Start extra questions' }).click();
+    await expect(page.locator('#question-progress')).toContainText('Extra question');
+    await audit(page, '/my-schemes extra question');
   });
 }
 

@@ -5,10 +5,10 @@ const { rules } = require('./profileEligibility');
 const { verificationKind } = require('./schemeVerification');
 const applications = require('./applicationDirections');
 
-const questionnaire = catalog.map(({ slug, title, sourceUrl }) => {
+const questionnaire = catalog.map(({ slug, title, sourceUrl, category }) => {
   const check = legacy[slug];
   return {
-    slug, title, sourceUrl: check?.sourceUrl ?? additional[slug]?.sourceUrl ?? sourceUrl,
+    slug, title, category, sourceUrl: check?.sourceUrl ?? additional[slug]?.sourceUrl ?? sourceUrl,
     group: check ? 'answers' : 'profile',
     criteria: check?.criteria ?? rules[slug],
     reviewCriteria: check?.reviewCriteria,

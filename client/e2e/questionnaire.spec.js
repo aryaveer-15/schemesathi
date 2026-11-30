@@ -100,45 +100,56 @@ test('numeric uncertainty reaches only the matcher and keeps public access separ
   });
   await page.goto('/my-schemes');
   await page.getByRole('checkbox', { name: 'Not sure' }).check();
-  await page.getByRole('button', { name: 'Next' }).click();
+  await page.getByRole('button', { name: 'Show my matches' }).click();
+  await expect(page.getByText(/bank account of your own/)).toBeVisible();
+  await page.getByRole('button', { name: 'Narrow down my matches' }).click();
+  await page.getByRole('checkbox', { name: dictionaries.en[entries.find(({ slug }) => slug === 'pmjdy').category] }).check();
+  await page.getByRole('button', { name: 'Start extra questions' }).click();
   await page.getByLabel(/bank account of your own/).selectOption('no');
   await page.getByRole('button', { name: 'Show my matches' }).click();
   await expect(page.getByRole('heading', { name: 'Open to the public' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Likely matches' })).toHaveCount(0);
   await expect(page.getByText('Age in completed years')).toBeVisible();
-  expect(writes).toEqual([{ answers: {}, profile: { age: 'unknown', bankAccount: 'no' } }]);
+  expect(writes).toEqual([
+    { answers: {}, profile: { age: 'unknown' } },
+    { answers: {}, profile: { age: 'unknown', bankAccount: 'no' } },
+  ]);
   await page.getByRole('button', { name: 'Edit answers' }).click();
   await page.getByRole('checkbox', { name: 'Not sure' }).uncheck();
   await page.getByLabel('Age in completed years').fill('22');
-  await page.getByRole('button', { name: 'Next' }).click();
-  await expect(page.getByLabel(/bank account of your own/)).toHaveValue('no');
   await page.getByRole('button', { name: 'Show my matches' }).click();
   await expect(page.getByText('Check the official page for required documents')).toBeVisible();
   await expect(page.getByText('Ask at a Bank Mitra outlet.')).toBeVisible();
-  expect(writes[1]).toEqual({ answers: {}, profile: { age: 22, bankAccount: 'no' } });
+  expect(writes[2]).toEqual({ answers: {}, profile: { age: 22, bankAccount: 'no' } });
 });
 
 for (const { code, direction } of languages) {
-  test(code + ' running count fits at 360 px and updates only on submission', async ({ page }) => {
+  test(code + ' running count fits at 360 px and updates only on submission', async ({ page, context }) => {
     await page.setViewportSize({ width: 360, height: 800 });
     await page.addInitScript((lang) => localStorage.setItem('schemesathi.language', lang), code);
     await page.route('**/api/auth/session', (route) => route.fulfill({ json: { user: { name: 'Test resident' } } }));
     const plan = questionnaire.filter(({ slug }) => ['pmjjby', 'pm-surya-ghar'].includes(slug));
     await page.route('**/api/eligibility/questionnaire', (route) => route.fulfill({ json: plan }));
+    await page.route('**/api/eligibility/matches', (route) => {
+      const { profile } = route.request().postDataJSON();
+      return route.fulfill({ json: { results: plan.map(({ slug, criteria }) => ({ slug, ...evaluateProfile(profile, criteria) })) } });
+    });
     const writes = [];
     page.on('request', (request) => {
       if (request.method() !== 'GET') writes.push(request.url());
     });
     await page.goto('/my-schemes');
     const panel = page.locator('.running-match-count');
-    const live = page.locator('.eligibility-wizard [role="status"]');
+    const live = page.locator('main [role="status"][aria-atomic="true"]');
     const next = page.getByRole('button', { name: dictionaries[code].nextQuestion });
     const digits = (value) => new Intl.NumberFormat(code).format(value);
     const expected = (likely, possible) =>
       'Match preview. Likely matches: ' + digits(likely) + '. Possible, needs checking: ' + digits(possible) + '.';
     const before = await page.evaluate(() => JSON.stringify([localStorage, sessionStorage, location.href]));
+    const initialCookies = await context.cookies();
     await expect(page.locator('html')).toHaveAttribute('dir', direction ?? 'ltr');
     await expect(panel).toBeHidden();
+    await expect(page.locator('#question-progress')).toHaveText('Basic questions, step ' + digits(1) + ' of ' + digits(4));
     await expect(live).toBeEmpty();
     await page.getByRole('spinbutton').fill('32');
     await next.click();
@@ -148,22 +159,64 @@ for (const { code, direction } of languages) {
     await next.click();
     await expect(panel).toBeHidden();
     const reserved = (await panel.boundingBox()).height;
+    const show = page.getByRole('button', { name: dictionaries[code].showMatches, exact: true });
     await page.locator('.eligibility-form select').selectOption('unknown');
     await expect(live).toBeEmpty();
-    await next.click();
+    expect(writes).toEqual([]);
+    await show.click();
     await expect(panel).toBeVisible();
     await expect(live).toHaveText(expected(0, 2));
-    expect((await panel.boundingBox()).height).toBe(reserved);
     expect(await panel.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
-
-    await page.getByRole('button', { name: dictionaries[code].previousQuestion }).click();
+    await page.getByRole('button', { name: 'Narrow down my matches' }).click();
+    await expect(page.getByRole('checkbox', { name: dictionaries[code].energy })).toBeVisible();
+    await page.getByRole('checkbox', { name: dictionaries[code].energy }).check();
+    await page.getByRole('button', { name: 'Start extra questions' }).click();
+    await expect(page.locator('#question-progress')).toHaveText('Extra question ' + digits(1) + ' of ' + digits(3));
+    expect((await panel.boundingBox()).height).toBe(reserved);
     await page.locator('.eligibility-form select').selectOption('yes');
     await expect(live).toHaveText(expected(0, 2));
     await next.click();
+    await expect(live).toHaveText(expected(0, 2));
+    expect((await panel.boundingBox()).height).toBe(reserved);
+    await page.getByRole('button', { name: dictionaries[code].previousQuestion }).click();
+    await expect(page.locator('.eligibility-form select')).toHaveValue('yes');
+    expect(writes).toHaveLength(1);
+    await show.click();
+    await page.getByRole('button', { name: dictionaries[code].editAnswers }).click();
+    await next.click();
+    await next.click();
+    await next.click();
+    await page.locator('.eligibility-form select').selectOption('yes');
+    await show.click();
     await expect(live).toHaveText(expected(1, 1));
     const after = await page.evaluate(() => JSON.stringify([localStorage, sessionStorage, location.href]));
     expect(after).toBe(before);
-    expect(writes).toEqual([]);
+    expect(writes).toHaveLength(3);
+    expect(await context.cookies()).toEqual(initialCookies);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
   });
 }
+
+test('full catalogue offers ten basics and skipped answers remain unresolved', async ({ page }) => {
+  await page.route('**/api/auth/session', (route) => route.fulfill({ json: { user: { name: 'Test resident' } } }));
+  await page.route('**/api/eligibility/questionnaire', (route) => route.fulfill({ json: questionnaire }));
+  const submissions = [];
+  page.on('request', (request) => {
+    if (request.method() !== 'GET') submissions.push(request.url());
+  });
+  await page.goto('/my-schemes');
+  for (let step = 1; step <= 10; step++) {
+    await expect(page.getByRole('progressbar', { name: 'Basic questions, step ' + step + ' of 10' })).toBeVisible();
+    await page.getByRole('button', { name: 'Skip this question' }).click();
+  }
+  await expect(page.getByRole('heading', { name: 'Ready to see your matches' })).toBeFocused();
+  expect(submissions).toEqual([]);
+  await page.getByRole('button', { name: 'Show my matches' }).click();
+  await expect(page.locator('.running-match-count dd').first()).toHaveText('0');
+  await expect(page.getByRole('heading', { name: 'Likely matches' })).toHaveCount(0);
+  expect(submissions).toEqual([]);
+  const group = page.locator('[data-result=review]');
+  const scheme = group.getByRole('article').filter({ has: page.getByRole('heading', { name: /Atal Pension Yojana/ }) });
+  await scheme.getByText('Why this result?').click();
+  await expect(scheme.getByText(dictionaries.en.pensionAge)).toBeVisible();
+});

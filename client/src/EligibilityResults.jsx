@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import RunningMatchCount from './RunningMatchCount';
 import ApplicationDirections from './ApplicationDirections';
 import { eligibilityText, schemeScopeKey } from './eligibilityContent';
 import { effectiveInputs } from './eligibilityMatcher.mjs';
-import { entryTitle, matcherInputs, questionLabel, questionReviewKey } from './questionnaire';
+import { displayedMatchBucket, entryTitle, matcherInputs, questionLabel, questionReviewKey } from './questionnaire';
 import { useLang } from './useLang';
 import ReviewText from './ReviewText';
 import TranslationNotice from './TranslationNotice';
@@ -39,7 +40,7 @@ function reasonsFor(entry, result, values) {
   });
 }
 
-export default function EligibilityResults({ data, entries, onEdit, heading, single }) {
+export default function EligibilityResults({ data, entries, onEdit, heading, single, onNarrow }) {
   const { lang, t } = useLang();
   const [shareOpen, setShareOpen] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -51,7 +52,7 @@ export default function EligibilityResults({ data, entries, onEdit, heading, sin
     if (!entry) return [];
     const title = entryTitle(entry, lang);
     const source = officialLink(result.sourceUrl) ?? officialLink(entry.sourceUrl);
-    const bucket = entry.publicAccess ? 'public' : result.status;
+    const bucket = displayedMatchBucket(entry, result, data.preview);
     const values = entry.group === 'profile' ? effectiveProfile : single ? answers : effectiveAnswers;
     return [{ ...result, entry, source, title, bucket, values }];
   });
@@ -71,8 +72,11 @@ export default function EligibilityResults({ data, entries, onEdit, heading, sin
     <section className="eligibility-result" aria-labelledby="eligibility-results-heading">
       <h2 id="eligibility-results-heading" ref={heading} tabIndex={-1}>{t('eligibilityResults')}</h2>
       <TranslationNotice />
+      {data.preview && <RunningMatchCount preview={data.preview} />}
+      {data.basic && data.preview && <ReviewText as="p" reviewKey="basicMatchesNotice" />}
       <ReviewText as="p" reviewKey="preliminaryResultNotice" />
       <div className="wizard-actions result-controls">
+        {onNarrow && <button type="button" onClick={onNarrow}><ReviewText reviewKey="narrowMatches" /></button>}
         <button type="button" className="primary-action" onClick={onEdit}>{t('editAnswers')}</button>
         <button type="button" className="secondary-action" onClick={() => window.print()}>{t('printResults')}</button>
         {shareText && (
