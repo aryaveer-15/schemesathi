@@ -6,6 +6,23 @@ import { unknownAnswer } from '../src/helpTopics.js';
 const catalog = createRequire(import.meta.url)('../../server/catalog').map((scheme) => ({ ...scheme, _id: scheme.slug }));
 const solar = catalog.find(({ slug }) => slug === 'pm-surya-ghar');
 
+test('homepage topics open the corresponding catalogue filter', async ({ page }) => {
+  await page.route('**/api/schemes', route => route.fulfill({ json: catalog }));
+  await page.goto('/');
+  const topics = page.getByRole('region', { name: 'Browse by topic' });
+  for (const link of await topics.getByRole('link').all()) {
+    const category = new URL(await link.getAttribute('href'), page.url()).searchParams.get('category');
+    await link.click();
+    await expect(page.locator('#scheme-category')).toHaveValue(category);
+    const cards = page.locator('.scheme-card');
+    await expect(cards.first()).toBeVisible();
+    await expect(cards).toHaveCount(catalog.filter(scheme => scheme.category === category).length);
+    expect(await cards.evaluateAll(entries => [...new Set(entries.map(entry => entry.dataset.category))])).toEqual([category]);
+    await page.goBack();
+    await expect(topics).toBeVisible();
+  }
+});
+
 test('catalogue query and both filters are shareable and Back restores the previous search', async ({ page }) => {
   await page.route('**/api/schemes', (route) => route.fulfill({ json: catalog }));
   await page.goto('/schemes');

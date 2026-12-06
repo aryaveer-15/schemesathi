@@ -46,7 +46,7 @@ test('home, keyboard navigation, catalog and eligibility result', async ({ page 
   await page.getByRole('searchbox').fill('ujjwala');
   await page.getByRole('link', { name: scheme.title.en }).click();
   await expect(page.getByRole('link', { name: 'Visit the official scheme website' })).toHaveAttribute('href', scheme.sourceUrl);
-  await page.getByRole('main').getByRole('link', { name: 'Check eligibility' }).click();
+  await page.getByRole('main').getByRole('link', { name: 'Check this scheme' }).click();
   await expect(page.getByLabel('Scheme to check')).toHaveValue(scheme.slug);
   await page.getByRole('button', { name: 'Next' }).click();
   await expect(page.getByRole('alert')).toContainText('Answer every question');
@@ -71,7 +71,7 @@ test('scheme details show the last review and where users must verify eligibilit
   await page.route(`**/api/schemes/${scheme._id}`, (route) =>
     route.fulfill({ json: { ...scheme, lastVerifiedAt, verificationKind } }));
   await page.goto(`/schemes/${scheme._id}`);
-  await expect(page.getByText('Last verified · Pending review')).toBeVisible();
+  await expect(page.getByText('Scheme details are awaiting review. Check the official source before applying.')).toBeVisible();
   await expect(page.getByText('Check the official list and confirm your eligibility with the relevant local office.')).toBeVisible();
 
   lastVerifiedAt = '2026-11-25T00:00:00.000Z';
@@ -107,6 +107,8 @@ test('keeps the selected language and clears expired sign-ins', async ({ page })
     }
   });
   await page.goto('/');
+  const menu = page.getByRole('button', { name: 'Menu', exact: true });
+  if (await menu.isVisible()) await menu.click();
   await expect(page.getByRole('link', { name: 'Log in' })).toBeVisible();
   await page.getByText('Sign-in has changed. Please sign in again to continue.').waitFor();
   expect(await page.evaluate(() => localStorage.getItem('schemesathi.auth'))).toBeNull();
@@ -144,7 +146,7 @@ test('all added languages translate the site, catalog, and eligibility forms', a
   await expect(page.getByRole('link', { name: additionalTranslations.ur.ujjwalaTitle })).toBeVisible();
   await page.reload();
   await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
-  await page.getByRole('navigation').getByRole('link', { name: additionalTranslations.ur.eligibility }).click();
+  await page.getByRole('main').getByRole('link', { name: additionalTranslations.ur.choose }).click();
   await expect(page.getByLabel(dictionaries.en.pensionAge)).toBeVisible();
   await expect(page.getByText(additionalTranslations.ur.translationUnderReview)).toBeVisible();
   await page.getByRole('button', { name: additionalTranslations.ur.nextQuestion }).click();
@@ -277,14 +279,19 @@ test('guest help chat shows official scheme links without sending chat messages'
   expect(network.filter(([method, path]) => method !== 'GET' || path.startsWith('/api/chat'))).toEqual([]);
 });
 
-test('the homepage Ask Saathi prompt opens the matching answer', async ({ page }) => {
+test('the homepage Ask Saathi example opens an editable draft', async ({ page }) => {
   await page.route('**/api/schemes', (route) => route.fulfill({ json: [] }));
   await page.goto('/');
   const help = page.getByRole('region', { name: 'Ask Saathi' });
   await expect(help).toBeVisible();
-  await help.getByRole('link', { name: 'Where do I apply?' }).click();
-  await expect(page).toHaveURL(/\/scheme-chat\?topic=apply$/);
-  await expect(page.getByText('Open a scheme and follow its official link for application instructions.')).toBeVisible();
+  const example = 'What schemes can help with school expenses?';
+  await help.getByRole('link', { name: example }).click();
+  await expect(page).toHaveURL(/\/scheme-chat$/);
+  const composer = page.getByRole('textbox', { name: 'Your question' });
+  await expect(composer).toHaveValue(example);
+  await composer.fill('Where do I apply?');
+  await page.getByRole('button', { name: 'Send' }).click();
+  await expect(page.locator('.chat-message-answer').getByText('Open a scheme and follow its official link for application instructions.')).toBeVisible();
 });
 
 test('state filters retain national listings and show official verification for unverified schemes', async ({ page }) => {
@@ -425,9 +432,12 @@ for (const [path, selector] of [['/', '.home-intro'], ['/schemes', '.scheme-list
       }
       const top = (await content.boundingBox()).y;
       releaseSession();
-      await expect(page.getByRole('button', { name: 'Log out' })).toBeVisible();
+      const logout = page.locator('#site-navigation button').filter({ hasText: /^Log out$/ });
+      await expect(logout).toBeAttached();
       if (path === '/my-schemes') await expect(page.locator('#question-heading')).toBeVisible();
       expect((await content.boundingBox()).y).toBe(top);
+      if (path === '/') await page.getByRole('button', { name: 'Menu', exact: true }).click();
+      await expect(logout).toBeVisible();
     } finally {
       releaseSession();
     }

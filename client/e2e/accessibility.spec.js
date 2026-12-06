@@ -16,7 +16,7 @@ const scheme = {
 
 async function audit(page, name) {
   await expect(page.locator('main')).toHaveCount(1);
-  await expect(page.getByRole('navigation')).toHaveCount(1);
+  await expect(page.getByRole('navigation', { includeHidden: true })).toHaveCount(1);
   await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
   if (!await page.evaluate(() => Boolean(window.axe))) await page.addScriptTag({ path: axeScript });
   const findings = await page.evaluate(async () => {
@@ -64,6 +64,15 @@ for (const code of ['en', 'hi', 'ur']) {
       await expect(page.locator('html')).toHaveAttribute('lang', code);
       await expect(page.locator('html')).toHaveAttribute('dir', code === 'ur' ? 'rtl' : 'ltr');
       await audit(page, route);
+      if (route === '/') {
+        const menu = page.getByRole('button', { name: 'Menu', exact: true });
+        await menu.click();
+        await expect(page.getByRole('navigation')).toBeVisible();
+        await audit(page, 'homepage menu open');
+        await page.keyboard.press('Escape');
+        await expect(menu).toBeFocused();
+        await expect(menu).toHaveAttribute('aria-expanded', 'false');
+      }
     }
     await page.getByRole('spinbutton', { name: dictionaries.en.profileAge }).fill('32');
     await page.getByRole('button', { name: copy.showMatches }).click();
@@ -138,7 +147,7 @@ test('mobile actions and inline links expose a 44 px touch area without shifting
       return [-21, 21].every((y) => document.elementFromPoint(center.x, center.y + y)?.closest('a') === element);
     });
     expect(target).toBe(true);
-    const action = page.getByRole('main').getByRole('link', { name: 'Find my schemes' });
+    const action = page.getByRole('main').getByRole('link', { name: 'Check this scheme' });
     const box = await action.boundingBox();
     expect(box.width).toBeGreaterThanOrEqual(44);
     expect(box.height).toBeGreaterThanOrEqual(44);

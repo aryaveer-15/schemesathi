@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import { api } from '../api';
 import { schemeQuestions } from '../eligibilityContent';
 import { assistedReply } from '../assistedHelp';
@@ -16,10 +16,12 @@ import { useLang } from '../useLang';
 export default function SchemeChat() {
   const [params] = useSearchParams();
   const initialTopic = params.get('topic');
-  return <ChatPanel key={initialTopic} initialTopic={initialTopic} />;
+  const { state } = useLocation();
+  const initialDraft = state?.educationExample ? getText('en', 'homeChatExample') : '';
+  return <ChatPanel key={initialTopic} initialTopic={initialTopic} initialDraft={initialDraft} />;
 }
 
-function ChatPanel({ initialTopic }) {
+function ChatPanel({ initialTopic, initialDraft }) {
   const { lang, t } = useLang();
   const { user } = useAuth();
   const [catalog, setCatalog] = useState([]);
@@ -28,7 +30,7 @@ function ChatPanel({ initialTopic }) {
     return Object.hasOwn(helpTopics, initialTopic)
       ? [{ label: helpTopics[initialTopic].label, reply: { topic: initialTopic } }] : [];
   });
-  const [question, setQuestion] = useState('');
+  const [question, setQuestion] = useState(initialDraft);
   const composer = useRef(null);
   const [announcedReply, setAnnouncedReply] = useState(null);
   const announcementKey = helpTopics[announcedReply?.topic]?.text;

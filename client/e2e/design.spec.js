@@ -60,7 +60,7 @@ test('text, control edges and focus tokens meet AA against their light and dark 
     await page.keyboard.press('Tab');
     const mainAction = hero.getByRole('link', { name: 'Find my schemes' });
     await expect(mainAction).toBeFocused();
-    await expect(mainAction).toHaveCSS('outline-color', toRgb(colors['focus-on-violet']));
+    await expect(mainAction).toHaveCSS('outline-color', toRgb(colors.focus));
     await expect(mainAction).toHaveCSS('transition-property', 'none');
     await page.locator('body').click({ position: { x: 1, y: 1 } });
   }

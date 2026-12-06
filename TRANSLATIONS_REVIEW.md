@@ -662,3 +662,17 @@ These eight keys are included in the translation export. The English source stay
 | chooseMatchCategoriesHint | Choose one or more categories for extra questions. |
 | reviewMoreQuestions | Start extra questions |
 | basicMatchesReady | Ready to see your matches |
+
+## Guided discovery and result explanations
+
+These keys use English until reviewed in each of the ten non-English languages.
+
+| Key | English source |
+| --- | --- |
+| browseByTopic | Browse by topic |
+| guidedHomeIntro | Sign in to find matches with 10 basic questions, or browse the catalogue by topic. |
+| checkThisScheme | Check this scheme |
+| pendingSourceReview | Scheme details are awaiting review. Check the official source before applying. |
+| incompleteMatchHint | Some possible matches have unanswered questions. Choose a category to see which questions would narrow your list. |
+| homeMenu | Menu |
+| homeChatExample | What schemes can help with school expenses? |

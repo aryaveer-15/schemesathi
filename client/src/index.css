@@ -349,7 +349,8 @@ summary:active { color: var(--violet-active); }
   min-block-size: var(--wizard-placeholder-height);
 }
 .greeting { color: var(--muted); padding-inline: var(--space-2); }
-.lang { min-inline-size: 0; }
+.lang { min-inline-size: 0; grid-column: 2; grid-row: 1; }
+.home-menu { display: none; }
 
 .page { padding-block-start: var(--page-top); }
 .page > h1 { margin-block-end: var(--space-5); }
@@ -358,32 +359,27 @@ summary:active { color: var(--violet-active); }
 
 .home-layout {
   display: grid;
-  gap: var(--space-4);
-  align-items: stretch;
+  gap: var(--space-8);
 }
 
 .home-intro {
   display: grid;
-  align-content: center;
-  padding: var(--hero-padding);
-  border-radius: var(--radius);
-  border-block-start: var(--identity-rule) solid var(--saffron);
-  background: var(--hero);
-  color: var(--hero-ink);
+  align-items: center;
+  gap: var(--space-8);
 }
 
-.home-intro :focus-visible { outline-color: var(--focus-on-violet); }
-
 .home-intro h1 {
-  font-size: var(--type-hero);
-  text-wrap: balance;
+  color: var(--violet);
+  font-size: clamp(2.375rem, 1.5rem + 3.4vw, 4.125rem);
+  max-inline-size: 16ch;
+  overflow-wrap: anywhere;
   margin-block-end: var(--space-4);
 }
 
 .home-copy > p {
-  color: var(--hero-muted);
-  font-size: var(--type-body);
-  margin-block-end: var(--space-6);
+  color: var(--muted);
+  max-inline-size: 45ch;
+  margin-block-end: var(--space-4);
 }
 
 .home-actions, .wizard-actions {
@@ -393,6 +389,7 @@ summary:active { color: var(--violet-active); }
   gap: var(--space-2);
 }
 
+.home-actions { align-items: center; gap: var(--space-4); }
 .home-actions .primary-action {
   color: var(--on-saffron);
   background: var(--saffron);
@@ -401,52 +398,49 @@ summary:active { color: var(--violet-active); }
 
 .home-actions .primary-action:hover { background: var(--saffron-hover); }
 .home-actions .primary-action:active { background: var(--saffron-active); }
-.home-actions .secondary-action { color: var(--hero-ink); background: var(--hero); border-color: var(--hero-rule); }
-.home-actions .secondary-action:hover { border-color: var(--hero-ink); text-decoration: underline; }
-.home-actions .secondary-action:active { color: var(--on-saffron); background: var(--saffron); border-color: var(--saffron); }
 
-.home-help {
+.home-browse, .home-help-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-block-size: var(--control-height);
+}
+
+.home-photo { display: none; }
+
+.home-help h2 { color: var(--violet); margin-block-end: var(--space-3); }
+
+.home-chat {
+  align-self: start;
   padding: var(--panel-padding);
-  border: var(--rule) solid var(--divider);
-  border-block-start: var(--identity-rule) solid var(--violet);
   border-radius: var(--radius);
-  background: var(--surface);
+  background: var(--violet-tint);
 }
 
-.home-help h2 { margin-block-end: var(--space-2); }
-.home-help-body > p { color: var(--muted); }
-
-.home-prompts {
-  margin-block: var(--space-3) var(--space-4);
-  padding: 0;
+.category-shortcuts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--space-4);
   list-style: none;
-}
-
-.home-prompts li {
+  padding: 0;
   margin: 0;
-  border-block-start: var(--rule) solid var(--divider);
 }
 
-.home-prompts li:last-child { border-block-end: var(--rule) solid var(--divider); }
-
-.home-prompts a {
+.category-shortcuts > li { margin: 0; }
+.category-shortcuts a {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: var(--space-2);
   min-block-size: var(--control-height);
   padding-block: var(--space-2);
-  font-weight: var(--weight-label);
-  text-decoration: none;
+  border-block-end: var(--rule) solid var(--divider);
+  overflow-wrap: anywhere;
 }
 
-.home-prompts a:hover { text-decoration: underline; }
-.home-help-link {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-1);
-  min-block-size: var(--control-height);
-}
+.category-shortcuts a span { flex: 0 0 var(--space-6); text-align: center; }
+
+.match-evidence { padding-inline-start: var(--space-3); border-inline-start: var(--heavy-rule) solid var(--control-border); }
+.form .wizard-unknown { padding: var(--space-2) var(--space-3); border: var(--rule) solid var(--control-border); border-radius: var(--radius); cursor: pointer; }
 
 .catalog-toolbar {
   display: grid;
@@ -717,10 +711,23 @@ summary:active { color: var(--violet-active); }
 }
 
 @media (min-width: 960px) {
-  .header { grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--space-3) var(--space-5); }
-  .nav { grid-column: auto; grid-row: auto; justify-content: end; }
+  .header { grid-template-columns: auto auto minmax(0, 1fr); gap: var(--space-3) var(--space-5); }
+  .nav { grid-column: 3; grid-row: 1; justify-content: end; }
   .home-layout { grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); }
-  .home-help { align-self: start; }
+  .home-intro { grid-column: 1 / -1; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+  .home-photo {
+    display: block;
+    aspect-ratio: 2 / 1;
+    border-radius: var(--radius);
+    background: var(--violet-tint) center / cover no-repeat url('./assets/responsive/aicte-pragati-640.webp');
+  }
+}
+
+@media (width < 960px) {
+  .home-header { grid-template-columns: minmax(0, 1fr) minmax(0, auto) auto; }
+  .home-header .lang select { max-inline-size: 8.5rem; }
+  .home-header .home-menu { display: inline-flex; grid-column: 3; grid-row: 1; padding-inline: var(--space-2); }
+  .home-header .nav[data-open='false'] { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -732,12 +739,12 @@ summary:active { color: var(--violet-active); }
 }
 
 @media (pointer: coarse) {
-  .page a:not(.primary-action, .secondary-action, .home-help-link, .home-prompts a),
+  .page a:not(.primary-action, .secondary-action, .home-help-link, .home-browse, .category-shortcuts a),
   .page summary {
     position: relative;
   }
 
-  .page a:not(.primary-action, .secondary-action, .home-help-link, .home-prompts a)::after,
+  .page a:not(.primary-action, .secondary-action, .home-help-link, .home-browse, .category-shortcuts a)::after,
   .page summary::after {
     content: '';
     position: absolute;

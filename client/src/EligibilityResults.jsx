@@ -56,6 +56,8 @@ export default function EligibilityResults({ data, entries, onEdit, heading, sin
     const values = entry.group === 'profile' ? effectiveProfile : single ? answers : effectiveAnswers;
     return [{ ...result, entry, source, title, bucket, values }];
   });
+  const hasIncompleteMatches = results.some(({ bucket, checks, values }) =>
+    bucket === 'review' && checks.some(({ key, status }) => status === 'unanswered' || values[key] === 'unknown'));
   const shareText = results.filter(({ bucket, source }) => source && ['matched', 'review'].includes(bucket))
     .map(({ title, source, nextSteps }) => `${title}\n${officialLink(nextSteps?.url) ?? source}`).join('\n\n');
 
@@ -73,7 +75,9 @@ export default function EligibilityResults({ data, entries, onEdit, heading, sin
       <h2 id="eligibility-results-heading" ref={heading} tabIndex={-1}>{t('eligibilityResults')}</h2>
       <TranslationNotice />
       {data.preview && <RunningMatchCount preview={data.preview} />}
-      {data.basic && data.preview && <ReviewText as="p" reviewKey="basicMatchesNotice" />}
+      {data.basic && data.preview && <ReviewText as="p" reviewKey={
+        hasIncompleteMatches && onNarrow ? 'incompleteMatchHint' : 'basicMatchesNotice'
+      } />}
       <ReviewText as="p" reviewKey="preliminaryResultNotice" />
       <div className="wizard-actions result-controls">
         {onNarrow && <button type="button" onClick={onNarrow}><ReviewText reviewKey="narrowMatches" /></button>}
@@ -100,18 +104,30 @@ export default function EligibilityResults({ data, entries, onEdit, heading, sin
             {group.map((result) => {
               const { entry, source, title, values, nextSteps, verification, documents } = result;
               const reasons = reasonsFor(entry, result, values);
+              const expandReasons = single || reasons.length === 1 || reasons.some(({ key }) => values[key] === 'unknown');
+              const firstReason = expandReasons ? null : reasons[0];
+              const remainingReasons = firstReason ? reasons.slice(1) : reasons;
+              const matched = result.checks.find(check => check.status === 'matched');
               const scope = schemeScopeKey(entry.slug);
               const note = { list: 'verifyOfficialList', local: 'verifyLocally', 'list-and-local': 'verifyListAndLocally' }[entry.verificationKind];
               return (
                 <article className="match-result-card" key={entry.slug}>
                   <h4>{title}</h4>
+                  {matched && ['matched', 'review'].includes(bucket) && <p className="match-evidence">
+                    <ReviewText as="strong" reviewKey="matchedCheck" />{' · '}
+                    <ReviewText reviewKey={questionReviewKey(entry, matched.key)} source={questionLabel(entry, matched.key, matched.question)} />
+                  </p>}
                   {scope && <ReviewText as="p" reviewKey={scope} />}
                   {bucket === 'public' && <ReviewText as="p" reviewKey="publicSchemeAccess" />}
                   {reasons.length > 0 && (
-                    <details open={(single || reasons.some(({ key }) => values[key] === 'unknown')) || undefined}
+                    <details open={expandReasons || undefined}
                       className="result-reasons">
-                      <summary>{t('resultReasons')}</summary>
-                      <ul lang="en" dir="ltr">{reasons.map(({ key, question, reason, range, substitutions }) => (
+                      <summary>{t('resultReasons')}{firstReason && <>
+                        {' · '}<ReviewText reviewKey={firstReason.reason} values={firstReason.substitutions} />{' '}
+                        {firstReason.range && <><ReviewText reviewKey={firstReason.range} values={firstReason.substitutions} />{' '}</>}
+                        <ReviewText reviewKey={questionReviewKey(entry, firstReason.key)} source={firstReason.question} />
+                      </>}</summary>
+                      <ul lang="en" dir="ltr">{remainingReasons.map(({ key, question, reason, range, substitutions }) => (
                         <li key={key}>
                           <ReviewText as="strong" reviewKey={reason} values={substitutions} />{' '}
                           {range && <><ReviewText as="strong" reviewKey={range} values={substitutions} />{' '}</>}

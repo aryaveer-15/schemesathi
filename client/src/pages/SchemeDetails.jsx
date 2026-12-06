@@ -109,12 +109,12 @@ function SchemeDetailsContent({ id }) {
               <TranslationNotice />
               <ReviewText as="p" reviewKey={'summary.' + scheme.slug} source={localizedScheme(scheme, 'summary', 'en')} />
               <p className="scheme-verification">
-                {t('lastVerified')}{' · '}
+                {verifiedDate && <>{t('lastVerified')}{' · '}</>}
                 {verifiedDate
                   ? <time dateTime={verifiedDate.toISOString().slice(0, 10)}>
                     {new Intl.DateTimeFormat(lang, { dateStyle: 'medium', timeZone: 'UTC' }).format(verifiedDate)}
                   </time>
-                  : t('verificationPending')}
+                  : <ReviewText reviewKey="pendingSourceReview" />}
               </p>
             </div>
             <SchemeBanner slug={scheme.slug} category={scheme.category} featured disabled={scheme.bannerDisabled} />
@@ -139,8 +139,8 @@ function SchemeDetailsContent({ id }) {
               </div>
             )}
             <div className="scheme-next">
-              {hasForm && <p><Link className="primary-action" to={`/eligibility?scheme=${encodeURIComponent(scheme.slug)}`}>{t('eligibility')}</Link></p>}
-              {hasProfile && <p><Link className="primary-action" to={`/my-schemes?scheme=${encodeURIComponent(scheme.slug)}`}>{t('findSchemes')}</Link></p>}
+              {hasForm && <p><Link className="primary-action" to={`/eligibility?scheme=${encodeURIComponent(scheme.slug)}`}><ReviewText reviewKey="checkThisScheme" /></Link></p>}
+              {hasProfile && <p><Link className="primary-action" to={`/my-schemes?scheme=${encodeURIComponent(scheme.slug)}`}><ReviewText reviewKey="checkThisScheme" /></Link></p>}
               {publicAccess && <ReviewText as="p" reviewKey="publicSchemeAccess" />}
               <ApplicationDirections application={scheme.application} slug={scheme.slug} />
               {/^(https?:\/\/)/i.test(scheme.sourceUrl ?? '') && (

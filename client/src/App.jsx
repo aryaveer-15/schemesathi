@@ -1,4 +1,4 @@
-import { Component, lazy, Suspense, useEffect, useRef } from 'react';
+import { Component, lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Link, Navigate, NavLink, Route, Routes, useLocation } from 'react-router-dom';
 import { useAuth } from './useAuth';
 import { useLang } from './useLang';
@@ -6,6 +6,7 @@ import { languages } from './locales';
 import Home from './pages/Home';
 import FindSchemesLink from './FindSchemesLink';
 import LoadingState from './LoadingState';
+import ReviewText from './ReviewText';
 
 const Schemes = lazy(() => import('./pages/Schemes.jsx'));
 const SchemeDetails = lazy(() => import('./pages/SchemeDetails.jsx'));
@@ -72,17 +73,38 @@ export default function App() {
   const { user, status, notice, refresh, signOut } = useAuth();
   const { pathname, search } = useLocation();
   const lastPathRef = useRef(pathname);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuButton = useRef(null);
+  const isHome = pathname === '/';
 
   return (
     <div className="app">
       <a className="skip-link" href="#content">{t('skip')}</a>
-      <header className="header">
+      <header className={isHome ? 'header home-header' : 'header'} onKeyDown={(event) => {
+        if (isHome && menuOpen && event.key === 'Escape') {
+          setMenuOpen(false);
+          menuButton.current?.focus();
+        }
+      }}>
         <Link to="/" className="brand" aria-label={t('appName')}>
           <img src="/schemesathi-logo.jpeg" alt="" width="1280" height="720" />
         </Link>
-        <nav className="nav">
+        <label className="lang">
+          <span className="sr-only">{t('language')}</span>
+          <select value={lang} onChange={(e) => setLang(e.target.value)}>
+            {languages.map(({ code, label, direction }) => (
+              <option key={code} value={code} lang={code} dir={direction ?? 'ltr'}>{label}</option>
+            ))}
+          </select>
+        </label>
+        {isHome && <button type="button" className="home-menu secondary-action" aria-controls="site-navigation"
+          aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)} ref={menuButton}>
+          <ReviewText reviewKey="homeMenu" />
+        </button>}
+        <nav className="nav" id="site-navigation" data-open={menuOpen} onClick={(event) => {
+          if (event.target.closest('a')) setMenuOpen(false);
+        }}>
           <NavLink to="/schemes">{t('schemes')}</NavLink>
-          <NavLink to="/eligibility">{t('eligibility')}</NavLink>
           <FindSchemesLink navigation>{t('findSchemes')}</FindSchemesLink>
           <NavLink to="/scheme-chat">{t('schemeChat')}</NavLink>
           <span className="account-identity">
@@ -97,14 +119,6 @@ export default function App() {
               : <NavLink to="/register">{t('register')}</NavLink>}
           </span>
         </nav>
-        <label className="lang">
-          <span className="sr-only">{t('language')}</span>
-          <select value={lang} onChange={(e) => setLang(e.target.value)}>
-            {languages.map(({ code, label, direction }) => (
-              <option key={code} value={code} lang={code} dir={direction ?? 'ltr'}>{label}</option>
-            ))}
-          </select>
-        </label>
       </header>
 
       <div id="content" tabIndex={-1}>

@@ -10,6 +10,8 @@ test('a failed lazy route keeps navigation available and reloads successfully', 
   await expect(page.getByRole('heading', { name: 'Find government schemes' })).toBeVisible();
   expect(loaded.some((url) => /\/pages\/(?:Schemes|SchemeChat)\.jsx$/.test(url))).toBe(false);
 
+  const menu = page.getByRole('button', { name: 'Menu', exact: true });
+  if (await menu.isVisible()) await menu.click();
   await page.getByRole('navigation').getByRole('link', { name: 'Schemes', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Information unavailable' })).toBeFocused();
   await expect(page.getByRole('navigation')).toBeVisible();
