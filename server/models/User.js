@@ -7,6 +7,7 @@ const userSchema = new mongoose.Schema(
     passwordHash: { type: String, required: true },
     role: { type: String, enum: ['user', 'editor', 'admin'], default: 'user' },
     preferredLanguage: { type: String, enum: ['en', 'hi', 'kn'], default: 'en' },
+    savedBasicAnswers: { type: mongoose.Schema.Types.Mixed, select: false },
   },
   { timestamps: true }
 );

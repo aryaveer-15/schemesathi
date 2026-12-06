@@ -212,7 +212,7 @@ npm.cmd --prefix server test
 npm.cmd --prefix client run build
 ```
 
-Commit the regenerated `client/src/chatIntentModel.json` with changes to the training examples. The corpus has 1,000 synthetic English, Hindi and Hinglish prompts across eight intent labels, including a label for questions the model should decline. Some prompts are variants of the same request. Keep the 40 chat regression questions and the 24 intent benchmark questions in `server/test/fixtures/` separate from training. The 86-example model scored 13/24 on that intent benchmark. The 500-example model scored 22/24, with two abstentions on in-scope Hindi questions. The 1,000-example model uses separate text profiles for Latin and Devanagari scripts and scored 23/24, with one abstention on an in-scope Hindi education question.
+Commit the regenerated `client/src/chatIntentModel.json` with changes to the training examples. The corpus has 1,064 synthetic English, Hindi and Hinglish prompts across eight intent labels, including a label for questions the model should decline. Some prompts are variants of the same request. Keep the 40 chat regression questions and the 24 intent benchmark questions in `server/test/fixtures/` separate from training. The 86-example model scored 13/24 on that intent benchmark. The 500-example model scored 22/24, with two abstentions on in-scope Hindi questions. The 1,000-example model uses separate text profiles for Latin and Devanagari scripts and scored 23/24, with one abstention on an in-scope Hindi education question. The expanded 1,064-example model retains the 23/24 benchmark result.
 
 ## Troubleshooting
 

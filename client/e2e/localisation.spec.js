@@ -71,6 +71,11 @@ for (const { code, direction } of languages) {
     await expect(page).toHaveTitle(copy.appName);
     const home = page.getByRole('heading', { name: copy.homeTitle });
     await expect(home).toBeVisible();
+    await expect(page.getByRole('button', { name: copy.homeMenu, exact: true })).toBeVisible();
+    await expect(page.getByRole('heading', { name: copy.browseByTopic, exact: true })).toBeVisible();
+    await expect(page.getByRole('heading', { name: copy.schemeChat, exact: true })).toBeVisible();
+    await expect(page.getByRole('link', { name: copy.homeChatExample })).toBeVisible();
+    await expect(page.getByText(copy.guidedHomeIntro, { exact: true })).toBeVisible();
     expect(await home.evaluate((element) => getComputedStyle(element).fontFamily)).toContain(scriptFonts[code]);
     expect(await page.evaluate(() => localStorage.getItem('schemesathi.language'))).toBe(code);
     await expectNoClipping(page);

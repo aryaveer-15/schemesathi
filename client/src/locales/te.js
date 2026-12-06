@@ -2,6 +2,11 @@ import en from './en.js';
 
 export default {
   ...en,
+  homeMenu: "మెనూ",
+  schemeChat: "సాథిని అడగండి",
+  browseByTopic: "విషయం వారీగా చూడండి",
+  guidedHomeIntro: "సరిపోయే పథకాలను కనుగొనడానికి సైన్ ఇన్ చేసి 10 ప్రాథమిక ప్రశ్నలకు జవాబివ్వండి లేదా విషయం వారీగా పథకాలను చూడండి.",
+  homeChatExample: "పాఠశాల చదువు ఖర్చులకు ఏ పథకాలు సహాయపడతాయి?",
   allRegions: "అన్ని ప్రాంతాలు",
   agriculture: "వ్యవసాయం",
   allCategories: "అన్ని వర్గాలు",
@@ -85,7 +90,6 @@ export default {
   resultsCopied: "కాపీ అయింది.",
   retry: "మళ్లీ ప్రయత్నించండి",
   rural: "గ్రామీణం",
-  schemeChat: "Ask Saathi",
   schemeMissing: "పథకం కనిపించలేదు",
   schemes: "పథకాలు",
   search: "వెతకండి",

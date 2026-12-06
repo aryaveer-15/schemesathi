@@ -2,6 +2,11 @@ import en from './en.js';
 
 export default {
   ...en,
+  homeMenu: "मेनू",
+  schemeChat: "साथी से पूछें",
+  browseByTopic: "विषय के अनुसार देखें",
+  guidedHomeIntro: "मेल खाने वाली योजनाएँ खोजने के लिए साइन इन करें और 10 बुनियादी सवालों के जवाब दें। आप विषय के अनुसार योजनाएँ भी देख सकते हैं।",
+  homeChatExample: "स्कूल की पढ़ाई के खर्च में कौन-सी योजनाएँ मदद कर सकती हैं?",
   allRegions: "सभी क्षेत्र",
   agriculture: "कृषि",
   aicteSchemes: "एआईसीटीई प्रगति और सक्षम छात्रवृत्ति (नए आवेदन)",
@@ -93,7 +98,6 @@ export default {
   retry: "फिर से प्रयास करें",
   rural: "ग्रामीण",
   ruralHousingScheme: "प्रधानमंत्री आवास योजना ग्रामीण",
-  schemeChat: "Ask Saathi",
   schemeMissing: "योजना नहीं मिली",
   schemes: "योजनाएँ",
   search: "खोजें",

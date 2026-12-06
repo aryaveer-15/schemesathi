@@ -98,7 +98,7 @@ export default function App() {
         </label>
         <button type="button" className="site-menu secondary-action" aria-controls="site-navigation"
           aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)} ref={menuButton}>
-          <ReviewText reviewKey="homeMenu" />
+          {t('homeMenu')}
         </button>
         <nav className="nav" id="site-navigation" data-open={menuOpen} onClick={(event) => {
           if (event.target.closest('a')) setMenuOpen(false);
@@ -135,9 +135,9 @@ export default function App() {
                 <Route path="/my-schemes" element={
                   user || status === 'loading' ? <main className="page questionnaire-page">
                     <h1>{t('findSchemes')}</h1>
-                    <p>{t('guidedMatchIntro')}</p>
+                    <ReviewText as="p" reviewKey="savedBasicsIntro" />
                     <Suspense fallback={<LoadingState variant="questionnaire" />}>
-                      <FindSchemes authenticated={Boolean(user)} />
+                      <FindSchemes key={user?.id ?? user?.email} authenticated={Boolean(user)} />
                     </Suspense>
                   </main> : status === 'unavailable' ? <main className="page">
                     <h1>{t('loadFailed')}</h1><button onClick={refresh}>{t('retry')}</button>

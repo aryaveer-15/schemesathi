@@ -124,7 +124,15 @@
     "bhateeji ke school ka kharch kam karna hai is baare me bata sakte ho?",
     "बताइए, बालिकाओं के विश्वविद्यालय की फीस के लिए मदद?",
     "I need to know about education funds for girls who travel to school.",
-    "Koi jankari hai ki beti ko agle saal bhi school bhejne ka kharcha?"
+    "Koi jankari hai ki beti ko agle saal bhi school bhejne ka kharcha?",
+    "मेरी बच्ची की पढ़ाई के लिए सरकारी मदद कहाँ मिलेगी",
+    "बेटी का दाखिला कराने में आर्थिक मदद चाहिए",
+    "छात्राओं की पढ़ाई जारी रखने के लिए मदद बताएं",
+    "लड़कियों की स्कूल फीस भरना मुश्किल है",
+    "meri ladki ki fees bharne ko sahara chahiye",
+    "government support for a girl continuing her education",
+    "school expenses ke liye meri beti ko madad chahiye",
+    "daughter schooling costs are hard to manage"
   ],
   "education": [
     "financial help for college fees",
@@ -251,7 +259,15 @@
     "vyavsayik shiksha ke liye student vritti is baare me bata sakte ho?",
     "बताइए, डिग्री पूरी करने के लिए विद्यार्थियों के वित्तीय विकल्प?",
     "I need to know about funding for vocational college students.",
-    "Koi jankari hai ki college ki agle semester ki fees ke liye sahayata?"
+    "Koi jankari hai ki college ki agle semester ki fees ke liye sahayata?",
+    "स्कूल के खर्च में सरकार से क्या सहायता मिलेगी",
+    "मेरे बच्चे की पढ़ाई का खर्च उठाने के लिए सहायता",
+    "कॉलेज की फीस में मदद वाली सरकारी योजनाएं बताओ",
+    "पढ़ाई बीच में न छूटे इसके लिए आर्थिक मदद",
+    "school padhai ka kharcha bharne ke liye yojna batao",
+    "school expenses ke liye koi scheme",
+    "what schemes can help with school costs",
+    "help me find a government programme for college fees"
   ],
   "farming": [
     "financial support for growing crops",
@@ -378,7 +394,15 @@
     "kisan ko fasal ki beema yojana chahiye is baare me bata sakte ho?",
     "बताइए, किसानों के लिए बीमा और फसल सहायता?",
     "I need to know about help paying for the next sowing season.",
-    "Koi jankari hai ki agli buwai ke liye beej ka kharcha?"
+    "Koi jankari hai ki agli buwai ke liye beej ka kharcha?",
+    "फसल लगाने के खर्च में मदद कहां से मिलेगी",
+    "खेती करने वाले परिवारों को सरकारी सहायता",
+    "बीज और खाद के खर्च के लिए सहायता खोजें",
+    "मैं किसान हूं खेती पर बढ़ते खर्च में मदद चाहिए",
+    "beejon aur khaad kharidne mein sarkari sahayata",
+    "fasal ugane mein kharcha ho raha koi yojna",
+    "government help for the cost of growing crops",
+    "I grow crops and want to find support programmes"
   ],
   "housing": [
     "support to build a home",
@@ -505,7 +529,15 @@
     "apni chhat ke liye ghar banane ka kharcha is baare me bata sakte ho?",
     "बताइए, परिवार के लिए अपनी छत बनाने में आर्थिक मदद?",
     "I need to know about assistance replacing a temporary dwelling with a permanent one.",
-    "Koi jankari hai ki jhuggi se pakke makan mein jaane ka sahara?"
+    "Koi jankari hai ki jhuggi se pakke makan mein jaane ka sahara?",
+    "परिवार के लिए अपना घर बनाने में सहयोग चाहिए",
+    "रहने के लिए मकान बनाने की सरकारी सहायता",
+    "हमारे पास घर नहीं है कौन सी योजना देखें",
+    "पक्का मकान बनाने के लिए सहायता खोजें",
+    "apne parivaar ke ghar banane ka kharcha help",
+    "rahne ko apna makaan chahiye koi sarkari madad",
+    "financial help to build a home for my family",
+    "we have nowhere permanent to live what housing help exists"
   ],
   "pension": [
     "support for people after retirement",
@@ -632,7 +664,15 @@
     "बताइए, वरिष्ठ नागरिकों के लिए सरकारी सामाजिक पेंशन?",
     "I need to know about public pension options for someone nearing retirement.",
     "Koi jankari hai ki kaam se retire hone wale insaan ki pension?",
-    "मैं जानना चाहता हूँ कि सेवानिवृत्त होने वाले व्यक्ति की पेंशन के विकल्प?"
+    "मैं जानना चाहता हूँ कि सेवानिवृत्त होने वाले व्यक्ति की पेंशन के विकल्प?",
+    "बुढ़ापे में नियमित गुजारे के लिए सरकारी सहायता",
+    "वरिष्ठ नागरिकों के लिए हर महीने आर्थिक सहारा",
+    "माता पिता की वृद्धावस्था के लिए मदद खोजें",
+    "काम छोड़ने के बाद नियमित आमदनी के लिए योजना",
+    "budhaape mein roz ke kharche ke liye mahine ki madad",
+    "retirement ke baad regular aamdani ka sahara",
+    "monthly government assistance for an elderly parent",
+    "government income support for older adults who stopped working"
   ],
   "health": [
     "help paying for hospital treatment",
@@ -759,7 +799,15 @@
     "बताइए, सरकारी अस्पताल में कम लागत वाले उपचार की सुविधा?",
     "I need to know about public programmes that help with inpatient medical costs.",
     "Koi jankari hai ki hospital mein rehne aur ilaaj ka bill bharna hai?",
-    "मैं जानना चाहता हूँ कि अस्पताल में भर्ती मरीज के इलाज के खर्च में सहायता?"
+    "मैं जानना चाहता हूँ कि अस्पताल में भर्ती मरीज के इलाज के खर्च में सहायता?",
+    "इलाज का खर्च उठाने के लिए सरकार से सहायता",
+    "मरीज को भर्ती कराने के खर्च के लिए मदद चाहिए",
+    "दवाइयों और उपचार पर खर्च में सहयोग खोजें",
+    "परिवार में बीमारी है इलाज के लिए क्या योजना है",
+    "ilaj aur hospital ka bill bharne ki sarkari help",
+    "mareez ke treatment par kharche mein madad",
+    "government support for hospital bills and treatment",
+    "treatment costs are difficult for our family what help is there"
   ],
   "business": [
     "funding to start my small shop",
@@ -886,7 +934,15 @@
     "बताइए, छोटा कारोबार शुरू करने की लागत के लिए कर्ज?",
     "I need to know about working capital for buying goods for my stall.",
     "Koi jankari hai ki thele ke liye maal lene ko working capital?",
-    "मैं जानना चाहता हूँ कि ठेले पर बेचने के लिए नया माल खरीदने का कर्ज?"
+    "मैं जानना चाहता हूँ कि ठेले पर बेचने के लिए नया माल खरीदने का कर्ज?",
+    "नई दुकान खोलने के लिए सरकारी सहयोग चाहिए",
+    "अपना छोटा कारोबार बढ़ाने में मदद कैसे मिलेगी",
+    "स्वरोजगार शुरू करने के लिए वित्तीय सहायता खोजें",
+    "छोटे व्यापार को चलाने के लिए पूंजी चाहिए",
+    "dukaan kholne ke liye paise ka sarkari sahara",
+    "apna chhota vyapar badhane mein funding ki help",
+    "government financing to start a small shop",
+    "I want public programmes supporting a new small business"
   ],
   "other": [
     "tell me a joke",
@@ -1013,6 +1069,14 @@
     "बताइए, आज रात कौन सी फिल्म देखूँ?",
     "I need to know about where can I see my claim number.",
     "Koi jankari hai ki mera claim number kahan dikhega?",
-    "मैं जानना चाहता हूँ कि मेरा दावा क्रमांक कहाँ मिलेगा?"
+    "मैं जानना चाहता हूँ कि मेरा दावा क्रमांक कहाँ मिलेगा?",
+    "मेरा आवेदन आपने मंजूर कर दिया क्या",
+    "मुझे मेरा बैंक पासवर्ड बता सकते हैं",
+    "आज मेरे शहर का मौसम कैसा रहेगा",
+    "यहां अपना आधार नंबर भेजना है क्या",
+    "mera application abhi tak approve kyu nahi",
+    "mera otp check kar sakte ho",
+    "can you unlock my government account for me",
+    "find the tracking status of my submitted application"
   ]
 }

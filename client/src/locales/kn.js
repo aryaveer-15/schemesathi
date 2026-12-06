@@ -2,6 +2,11 @@ import en from './en.js';
 
 export default {
   ...en,
+  homeMenu: "ಮೆನು",
+  schemeChat: "ಸಾಥಿಯನ್ನು ಕೇಳಿ",
+  browseByTopic: "ವಿಷಯದ ಪ್ರಕಾರ ನೋಡಿ",
+  guidedHomeIntro: "ಹೊಂದುವ ಯೋಜನೆಗಳನ್ನು ಹುಡುಕಲು ಸೈನ್ ಇನ್ ಮಾಡಿ 10 ಮೂಲ ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಿಸಿ ಅಥವಾ ವಿಷಯದ ಪ್ರಕಾರ ಯೋಜನೆಗಳನ್ನು ನೋಡಿ.",
+  homeChatExample: "ಶಾಲಾ ಶಿಕ್ಷಣದ ವೆಚ್ಚಕ್ಕೆ ಯಾವ ಯೋಜನೆಗಳು ಸಹಾಯ ಮಾಡಬಹುದು?",
   allRegions: "ಎಲ್ಲ ಪ್ರದೇಶಗಳು",
   agriculture: "ಕೃಷಿ",
   allCategories: "ಎಲ್ಲಾ ವರ್ಗಗಳು",
@@ -79,7 +84,6 @@ export default {
   resultsCopied: "ನಕಲಿಸಲಾಗಿದೆ.",
   retry: "ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ",
   rural: "ಗ್ರಾಮೀಣ",
-  schemeChat: "Ask Saathi",
   schemeMissing: "ಯೋಜನೆ ಕಂಡುಬಂದಿಲ್ಲ",
   schemes: "ಯೋಜನೆಗಳು",
   search: "ಹುಡುಕಿ",

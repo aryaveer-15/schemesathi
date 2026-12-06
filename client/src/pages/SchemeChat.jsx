@@ -17,7 +17,8 @@ export default function SchemeChat() {
   const [params] = useSearchParams();
   const initialTopic = params.get('topic');
   const { state } = useLocation();
-  const initialDraft = state?.educationExample ? getText('en', 'homeChatExample') : '';
+  const { t } = useLang();
+  const initialDraft = state?.educationExample ? t('homeChatExample') : '';
   return <ChatPanel key={initialTopic} initialTopic={initialTopic} initialDraft={initialDraft} />;
 }
 

@@ -153,6 +153,40 @@ test('the candidate CSP defaults to reports while the baseline restrictions stay
 
 const trusted = 'https://schemes.example.org';
 const writeHeaders = { Origin: trusted, 'X-SchemeSathi-Request': '1' };
+test('saved basic answers are private, validated, and deletable', async (context) => {
+  const stored = new Map();
+  const otherId = '64f000000000000000000002';
+  const url = (await serve(context)) + '/api/eligibility/saved-basics';
+  const cookie = (id) => 'schemesathi_session=' + jwt.sign({ id, role: 'user' }, secret, { audience: 'schemesathi-cookie-v1', expiresIn: '5m' });
+  const headers = (id) => ({ ...writeHeaders, Cookie: cookie(id), 'content-type': 'application/json' });
+  context.mock.method(User, 'findById', (id) => ({
+    select: () => ({ lean: async () => ({ savedBasicAnswers: stored.get(id) }) }),
+  }));
+  context.mock.method(User, 'updateOne', async ({ _id }, change) => {
+    if (change.$unset) stored.delete(_id);
+    else stored.set(_id, change.$set.savedBasicAnswers);
+    return { matchedCount: 1 };
+  });
+  assert.equal((await fetch(url)).status, 401);
+  for (const method of ['PUT', 'DELETE']) {
+    for (const untrusted of [{}, { Origin: trusted }, { ...writeHeaders, Origin: 'https://foreign.example' }]) {
+      assert.equal((await fetch(url, { method, headers: { Cookie: cookie(userId), ...untrusted } })).status, 403);
+    }
+  }
+  const put = (answers) => fetch(url, { method: 'PUT', headers: headers(userId), body: JSON.stringify(answers) });
+  for (const invalid of [{ 'profile:age': 121 }, { 'profile:state': 'Delhi' }, { 'profile:age': { age: 25 } }]) {
+    assert.equal((await put(invalid)).status, 400);
+  }
+  const answers = { 'profile:age': 25, 'profile:citizen': 'yes' };
+  assert.equal((await put(answers)).status, 204);
+  const mine = await fetch(url, { headers: headers(userId) });
+  assert.equal(mine.headers.get('cache-control'), 'no-store');
+  assert.deepEqual(await mine.json(), { answers });
+  assert.deepEqual(await (await fetch(url, { headers: headers(otherId) })).json(), { answers: {} });
+  assert.equal((await fetch(url, { method: 'DELETE', headers: headers(userId) })).status, 204);
+  assert.deepEqual(await (await fetch(url, { headers: headers(userId) })).json(), { answers: {} });
+});
+
 for (const path of ['/auth/register', '/auth/login', '/auth/logout', '/eligibility/matches', '/eligibility/pm-kisan']) {
   test('rejects missing origin, foreign origin and missing CSRF header on ' + path, async (context) => {
     const base = await serve(context);

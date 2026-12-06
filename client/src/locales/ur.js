@@ -2,6 +2,11 @@ import en from './en.js';
 
 export default {
   ...en,
+  homeMenu: "مینو",
+  schemeChat: "ساتھی سے پوچھیں",
+  browseByTopic: "موضوع کے لحاظ سے دیکھیں",
+  guidedHomeIntro: "موزوں اسکیمیں تلاش کرنے کے لیے سائن اِن کریں اور 10 بنیادی سوالوں کے جواب دیں، یا موضوع کے لحاظ سے اسکیمیں دیکھیں۔",
+  homeChatExample: "اسکول کی پڑھائی کے اخراجات میں کون سی اسکیمیں مدد کر سکتی ہیں؟",
   allRegions: "تمام علاقے",
   agriculture: "زراعت",
   allCategories: "تمام زمرے",
@@ -85,7 +90,6 @@ export default {
   resultsCopied: "کاپی ہو گیا۔",
   retry: "دوبارہ کوشش کریں",
   rural: "دیہی",
-  schemeChat: "Ask Saathi",
   schemeMissing: "اسکیم نہیں ملی",
   schemes: "اسکیمیں",
   search: "تلاش کریں",

@@ -2,6 +2,11 @@ import en from './en.js';
 
 export default {
   ...en,
+  homeMenu: "பட்டி",
+  schemeChat: "சாத்தியிடம் கேளுங்கள்",
+  browseByTopic: "தலைப்பு வாரியாகப் பார்க்கவும்",
+  guidedHomeIntro: "பொருத்தமான திட்டங்களைக் கண்டறிய உள்நுழைந்து 10 அடிப்படைக் கேள்விகளுக்குப் பதிலளிக்கவும் அல்லது தலைப்பு வாரியாகத் திட்டங்களைப் பார்க்கவும்.",
+  homeChatExample: "பள்ளிப் படிப்புச் செலவுக்கு எந்தத் திட்டங்கள் உதவும்?",
   allRegions: "அனைத்துப் பகுதிகள்",
   agriculture: "விவசாயம்",
   allCategories: "அனைத்து வகைகளும்",
@@ -85,7 +90,6 @@ export default {
   resultsCopied: "நகலெடுக்கப்பட்டது.",
   retry: "மீண்டும் முயலுங்கள்",
   rural: "கிராமப்புறம்",
-  schemeChat: "Ask Saathi",
   schemeMissing: "திட்டம் கிடைக்கவில்லை",
   schemes: "திட்டங்கள்",
   search: "தேடுங்கள்",

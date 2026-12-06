@@ -2,6 +2,11 @@ import en from './en.js';
 
 export default {
   ...en,
+  homeMenu: "മെനു",
+  schemeChat: "സാഥിയോട് ചോദിക്കൂ",
+  browseByTopic: "വിഷയം അനുസരിച്ച് കാണുക",
+  guidedHomeIntro: "യോജിക്കുന്ന പദ്ധതികൾ കണ്ടെത്താൻ സൈൻ ഇൻ ചെയ്ത് 10 അടിസ്ഥാന ചോദ്യങ്ങൾക്ക് ഉത്തരം നൽകുക അല്ലെങ്കിൽ വിഷയം അനുസരിച്ച് പദ്ധതികൾ കാണുക.",
+  homeChatExample: "സ്കൂൾ പഠനച്ചെലവിന് ഏതൊക്കെ പദ്ധതികൾ സഹായിക്കും?",
   allRegions: "എല്ലാ പ്രദേശങ്ങളും",
   agriculture: "കൃഷി",
   allCategories: "എല്ലാ വിഭാഗങ്ങളും",
@@ -85,7 +90,6 @@ export default {
   resultsCopied: "പകർത്തി.",
   retry: "വീണ്ടും ശ്രമിക്കുക",
   rural: "ഗ്രാമം",
-  schemeChat: "Ask Saathi",
   schemeMissing: "പദ്ധതി കണ്ടെത്തിയില്ല",
   schemes: "പദ്ധതികൾ",
   search: "തിരയുക",

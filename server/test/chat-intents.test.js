@@ -8,7 +8,7 @@ const { assistedReply } = require('../../client/src/assistedHelp.js');
 const { predictChatIntent } = require('../../client/src/chatIntents.js');
 const { helpReply } = require('../../client/src/helpTopics.js');
 const { createSchemeSearch, normalizeSearch } = require('../../client/src/schemeSearch.js');
-const { getText } = require('../../client/src/locales/index.js');
+const { getText, languages } = require('../../client/src/locales/index.js');
 
 const t = (key) => getText('en', key);
 const search = createSchemeSearch(catalogue, 'en', t);
@@ -42,6 +42,17 @@ test('region clarification only offers catalogue states and narrows to those plu
   assert.deepEqual(assistedReply('Can you check my Aadhaar status?', t, search, catalogue, reply.candidates), { topic: 'fallback' });
 });
 
+test('the homepage example opens the same catalogue discovery in every language', () => {
+  const expected = assistedReply(t('homeChatExample'), t, search, catalogue);
+  assert.ok(expected.askRegion?.length);
+  for (const { code } of languages) {
+    const local = (key) => getText(code, key);
+    const index = createSchemeSearch(catalogue, code, local);
+    const actual = assistedReply(local('homeChatExample'), local, index, catalogue);
+    assert.deepEqual(actual.askRegion, expected.askRegion, code);
+  }
+});
+
 test('the original 40 questions remain out of training and keep actionable or safe replies', () => {
   assert.equal(holdout.length, 40);
   for (const { q, lang } of holdout) {
@@ -55,11 +66,11 @@ test('the original 40 questions remain out of training and keep actionable or sa
   }
 });
 
-test('the training set has 1,000 unique questions and stays separate from the intent benchmark', () => {
+test('the training set has 1,064 unique questions and stays separate from the intent benchmark', () => {
   const examples = Object.values(training).flat();
-  assert.equal(examples.length, 1000);
+  assert.equal(examples.length, 1064);
   assert.equal(trainedOn.size, examples.length);
-  assert.ok(Object.values(training).every((rows) => rows.length === 125));
+  assert.ok(Object.values(training).every((rows) => rows.length === 133));
   for (const [, text] of evaluation) assert.equal(trainedOn.has(normalizeSearch(text)), false, text);
 });
 

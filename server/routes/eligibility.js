@@ -7,6 +7,8 @@ const { rules, validProfile } = require('../profileEligibility');
 const { effectiveInputs, evaluateLegacy, evaluateProfile } = require('../../client/src/eligibilityMatcher.mjs');
 const { questionnaire, documentChecklists, resultDirections } = require('../questionnaire');
 const { hasOnlyFields } = require('../requestValidation');
+const User = require('../models/User');
+const { coreIds } = require('../../client/src/questionnaire');
 
 const router = express.Router();
 
@@ -70,6 +72,31 @@ router.get('/profile-checks', (_req, res) => {
 });
 
 router.get('/questionnaire', (_req, res) => res.json(questionnaire));
+
+router.use('/saved-basics', (_req, res, next) => {
+  res.set('Cache-Control', 'no-store');
+  next();
+}, requireAuth);
+router.get('/saved-basics', async (req, res) => {
+  const user = await User.findById(req.user.id).select('+savedBasicAnswers').lean();
+  if (!user) return res.sendStatus(404);
+  res.json({ answers: user.savedBasicAnswers ?? {} });
+});
+router.put('/saved-basics', async (req, res) => {
+  const answers = req.body;
+  if (!hasOnlyFields(answers, coreIds) || !Object.keys(answers).length
+    || !Object.entries(answers).every(([id, value]) => {
+      if (value === 'skipped') return true;
+      const [group, key] = id.split(':');
+      return group === 'profile' ? validProfile({ [key]: value }) : supportedAnswers.has(value);
+    })) return res.status(400).json({ error: 'Invalid basic answers' });
+  const result = await User.updateOne({ _id: req.user.id }, { $set: { savedBasicAnswers: answers } });
+  res.sendStatus(result.matchedCount ? 204 : 404);
+});
+router.delete('/saved-basics', async (req, res) => {
+  await User.updateOne({ _id: req.user.id }, { $unset: { savedBasicAnswers: '' } });
+  res.status(204).end();
+});
 
 router.get('/:slug', (req, res) => {
   if (!Object.hasOwn(schemes, req.params.slug)) {

@@ -23,8 +23,8 @@ async function fixture(context) {
 
 test('critical export includes every source, starts blank and is UTF-8 with BOM', async (context) => {
   const { file } = await fixture(context);
-  assert.equal(critical.size, 389);
-  assert.equal(interfaceText.size, 120);
+  assert.equal(critical.size, 391);
+  assert.equal(interfaceText.size, 124);
   assert.equal(exportCritical({ lang: 'ur', output: file }), critical.size);
   const bytes = await readFile(file);
   assert.deepEqual([...bytes.subarray(0, 3)], [239, 187, 191]);

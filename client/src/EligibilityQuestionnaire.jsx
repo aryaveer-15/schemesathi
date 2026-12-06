@@ -13,14 +13,15 @@ import { useLang } from './useLang';
 
 const options = ['yes', 'no', 'unknown'];
 
-export default function EligibilityQuestionnaire({ entries, requestedScheme, onCheck, single = false }) {
+export default function EligibilityQuestionnaire({ entries, requestedScheme, onCheck, single = false,
+  initialRecords = [], onSaveBasics, saving = false }) {
   const { lang, t } = useLang();
-  const [records, setRecords] = useState([]);
+  const [records, setRecords] = useState(initialRecords);
   const [stage, setStage] = useState('core');
   const [stageStart, setStageStart] = useState(0);
   const [categories, setCategories] = useState([]);
   const [index, setIndex] = useState(0);
-  const [draft, setDraft] = useState('');
+  const [draft, setDraft] = useState(initialRecords[0]?.value === 'skipped' ? '' : initialRecords[0]?.value ?? '');
   const [invalid, setInvalid] = useState(false);
   const [failed, setFailed] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -172,12 +173,20 @@ export default function EligibilityQuestionnaire({ entries, requestedScheme, onC
   );
 
   if (result) {
-    return <EligibilityResults data={result} entries={entries} heading={heading} single={single} onEdit={editAnswers}
+    const basicAnswers = Object.fromEntries(result.records.filter(({ id }) => core.some((question) => question.id === id))
+      .map(({ id, value }) => [id, value]));
+    return <>
+      {onSaveBasics && Object.keys(basicAnswers).length > 0 &&
+        <button type="button" className="secondary-action" disabled={saving} onClick={() => onSaveBasics(basicAnswers)}>
+          <ReviewText reviewKey="saveBasicAnswers" />
+        </button>}
+      <EligibilityResults data={result} entries={entries} heading={heading} single={single} onEdit={editAnswers}
       onNarrow={followUpCategories.length ? () => {
         setRecords(result.records);
         setCategories([]);
         setStage('choose');
-      } : undefined} />;
+      } : undefined} />
+    </>;
   }
   if (!current) return single ? null : (
     <section className="card eligibility-wizard" aria-labelledby="question-heading">

@@ -89,7 +89,7 @@ export function runningMatches(entries, records, requestedScheme, previousLikely
   return { likely, possible: possibleSlugs.size, possibleSlugs, ready };
 }
 
-const coreIds = [
+export const coreIds = [
   'profile:age', 'profile:citizen', 'profile:savings', 'profile:autoDebit',
   'profile:aicteIncome', 'profile:aicteOtherAid', 'profile:aicteCourse', 'profile:minorAge',
   'answers:land', 'answers:poverty',

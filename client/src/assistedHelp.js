@@ -2,6 +2,7 @@ import { predictChatIntent } from './chatIntents.js';
 import { helpReply } from './helpTopics.js';
 import { normalizeSearch } from './schemeSearch.js';
 import { stateLabel } from './schemeText.js';
+import { getText } from './locales/index.js';
 
 const catalogueQueries = {
   girlsEducation: 'girls education',
@@ -28,6 +29,10 @@ function availableRegions(schemes) {
 }
 
 export function assistedReply(message, t, search, catalog, pending = []) {
+  // The localized homepage example uses the same catalogue lookup in every locale.
+  if (normalizeSearch(message) === normalizeSearch(t('homeChatExample'))) {
+    message = getText('en', 'homeChatExample');
+  }
   const query = normalizeSearch(message);
   const stateTerms = availableRegions(catalog).map((state) => ({
     state, labels: [normalizeSearch(state), normalizeSearch(stateLabel(state, t))],

@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom';
-import ReviewText from '../ReviewText';
 import FindSchemesLink from '../FindSchemesLink';
 import { useLang } from '../useLang';
 
@@ -17,7 +16,7 @@ export default function Home() {
         <section className="home-intro" aria-labelledby="home-heading">
           <div className="home-copy">
             <h1 id="home-heading">{t('homeTitle')}</h1>
-            <ReviewText as="p" reviewKey="guidedHomeIntro" />
+            <p>{t('guidedHomeIntro')}</p>
             <div className="home-actions">
               <FindSchemesLink className="primary-action">
                 {t('findSchemes')} <span className="direction-arrow" aria-hidden="true">→</span>
@@ -28,7 +27,7 @@ export default function Home() {
           <div className="home-photo" aria-hidden="true" />
         </section>
         <section className="home-help" aria-labelledby="home-categories">
-          <ReviewText as="h2" id="home-categories" reviewKey="browseByTopic" />
+          <h2 id="home-categories">{t('browseByTopic')}</h2>
           <ul className="category-shortcuts">
             {topics.map(([category, icon]) => (
               <li key={category}><Link to={'/schemes?category=' + category}>
@@ -40,7 +39,7 @@ export default function Home() {
         <section className="home-help home-chat" aria-labelledby="home-help-title">
           <h2 id="home-help-title">{t('schemeChat')}</h2>
           <Link className="home-help-link" to="/scheme-chat" state={{ educationExample: true }}>
-            <ReviewText reviewKey="homeChatExample" />
+            {t('homeChatExample')}
             <span className="direction-arrow" aria-hidden="true">→</span>
           </Link>
         </section>

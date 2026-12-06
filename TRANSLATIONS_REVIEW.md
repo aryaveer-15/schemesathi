@@ -676,3 +676,60 @@ These keys use English until reviewed in each of the ten non-English languages.
 | incompleteMatchHint | Some possible matches have unanswered questions. Choose a category to see which questions would narrow your list. |
 | homeMenu | Menu |
 | homeChatExample | What schemes can help with school expenses? |
+
+## Localized homepage interface
+
+Draft interface translations published for native review.
+
+| Language | Key | Text |
+| --- | --- | --- |
+| hi | homeMenu | मेनू |
+| hi | schemeChat | साथी से पूछें |
+| hi | browseByTopic | विषय के अनुसार देखें |
+| hi | guidedHomeIntro | मेल खाने वाली योजनाएँ खोजने के लिए साइन इन करें और 10 बुनियादी सवालों के जवाब दें। आप विषय के अनुसार योजनाएँ भी देख सकते हैं। |
+| hi | homeChatExample | स्कूल की पढ़ाई के खर्च में कौन-सी योजनाएँ मदद कर सकती हैं? |
+| bn | homeMenu | মেনু |
+| bn | schemeChat | সাথীকে জিজ্ঞেস করুন |
+| bn | browseByTopic | বিষয় অনুযায়ী দেখুন |
+| bn | guidedHomeIntro | উপযুক্ত প্রকল্প খুঁজতে সাইন ইন করে 10টি প্রাথমিক প্রশ্নের উত্তর দিন, অথবা বিষয় অনুযায়ী প্রকল্প দেখুন। |
+| bn | homeChatExample | স্কুলের পড়াশোনার খরচে কোন প্রকল্প সাহায্য করতে পারে? |
+| mr | homeMenu | मेनू |
+| mr | schemeChat | साथीला विचारा |
+| mr | browseByTopic | विषयानुसार पहा |
+| mr | guidedHomeIntro | जुळणाऱ्या योजना शोधण्यासाठी साइन इन करा आणि 10 मूलभूत प्रश्नांची उत्तरे द्या किंवा विषयानुसार योजना पहा. |
+| mr | homeChatExample | शालेय शिक्षणाच्या खर्चासाठी कोणत्या योजना मदत करू शकतात? |
+| gu | homeMenu | મેનુ |
+| gu | schemeChat | સાથીને પૂછો |
+| gu | browseByTopic | વિષય પ્રમાણે જુઓ |
+| gu | guidedHomeIntro | મેળ ખાતી યોજનાઓ શોધવા સાઇન ઇન કરીને 10 મૂળભૂત પ્રશ્નોના જવાબ આપો અથવા વિષય પ્રમાણે યોજનાઓ જુઓ. |
+| gu | homeChatExample | શાળાના અભ્યાસના ખર્ચમાં કઈ યોજનાઓ મદદ કરી શકે? |
+| kn | homeMenu | ಮೆನು |
+| kn | schemeChat | ಸಾಥಿಯನ್ನು ಕೇಳಿ |
+| kn | browseByTopic | ವಿಷಯದ ಪ್ರಕಾರ ನೋಡಿ |
+| kn | guidedHomeIntro | ಹೊಂದುವ ಯೋಜನೆಗಳನ್ನು ಹುಡುಕಲು ಸೈನ್ ಇನ್ ಮಾಡಿ 10 ಮೂಲ ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಿಸಿ ಅಥವಾ ವಿಷಯದ ಪ್ರಕಾರ ಯೋಜನೆಗಳನ್ನು ನೋಡಿ. |
+| kn | homeChatExample | ಶಾಲಾ ಶಿಕ್ಷಣದ ವೆಚ್ಚಕ್ಕೆ ಯಾವ ಯೋಜನೆಗಳು ಸಹಾಯ ಮಾಡಬಹುದು? |
+| ta | homeMenu | பட்டி |
+| ta | schemeChat | சாத்தியிடம் கேளுங்கள் |
+| ta | browseByTopic | தலைப்பு வாரியாகப் பார்க்கவும் |
+| ta | guidedHomeIntro | பொருத்தமான திட்டங்களைக் கண்டறிய உள்நுழைந்து 10 அடிப்படைக் கேள்விகளுக்குப் பதிலளிக்கவும் அல்லது தலைப்பு வாரியாகத் திட்டங்களைப் பார்க்கவும். |
+| ta | homeChatExample | பள்ளிப் படிப்புச் செலவுக்கு எந்தத் திட்டங்கள் உதவும்? |
+| te | homeMenu | మెనూ |
+| te | schemeChat | సాథిని అడగండి |
+| te | browseByTopic | విషయం వారీగా చూడండి |
+| te | guidedHomeIntro | సరిపోయే పథకాలను కనుగొనడానికి సైన్ ఇన్ చేసి 10 ప్రాథమిక ప్రశ్నలకు జవాబివ్వండి లేదా విషయం వారీగా పథకాలను చూడండి. |
+| te | homeChatExample | పాఠశాల చదువు ఖర్చులకు ఏ పథకాలు సహాయపడతాయి? |
+| ml | homeMenu | മെനു |
+| ml | schemeChat | സാഥിയോട് ചോദിക്കൂ |
+| ml | browseByTopic | വിഷയം അനുസരിച്ച് കാണുക |
+| ml | guidedHomeIntro | യോജിക്കുന്ന പദ്ധതികൾ കണ്ടെത്താൻ സൈൻ ഇൻ ചെയ്ത് 10 അടിസ്ഥാന ചോദ്യങ്ങൾക്ക് ഉത്തരം നൽകുക അല്ലെങ്കിൽ വിഷയം അനുസരിച്ച് പദ്ധതികൾ കാണുക. |
+| ml | homeChatExample | സ്കൂൾ പഠനച്ചെലവിന് ഏതൊക്കെ പദ്ധതികൾ സഹായിക്കും? |
+| or | homeMenu | ମେନୁ |
+| or | schemeChat | ସାଥୀଙ୍କୁ ପଚାରନ୍ତୁ |
+| or | browseByTopic | ବିଷୟ ଅନୁସାରେ ଦେଖନ୍ତୁ |
+| or | guidedHomeIntro | ମେଳ ଖାଉଥିବା ଯୋଜନା ଖୋଜିବାକୁ ସାଇନ୍ ଇନ୍ କରି 10ଟି ମୌଳିକ ପ୍ରଶ୍ନର ଉତ୍ତର ଦିଅନ୍ତୁ କିମ୍ବା ବିଷୟ ଅନୁସାରେ ଯୋଜନା ଦେଖନ୍ତୁ। |
+| or | homeChatExample | ସ୍କୁଲ ପଢ଼ା ଖର୍ଚ୍ଚରେ କେଉଁ ଯୋଜନା ସାହାଯ୍ୟ କରିପାରେ? |
+| ur | homeMenu | مینو |
+| ur | schemeChat | ساتھی سے پوچھیں |
+| ur | browseByTopic | موضوع کے لحاظ سے دیکھیں |
+| ur | guidedHomeIntro | موزوں اسکیمیں تلاش کرنے کے لیے سائن اِن کریں اور 10 بنیادی سوالوں کے جواب دیں، یا موضوع کے لحاظ سے اسکیمیں دیکھیں۔ |
+| ur | homeChatExample | اسکول کی پڑھائی کے اخراجات میں کون سی اسکیمیں مدد کر سکتی ہیں؟ |

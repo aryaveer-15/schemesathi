@@ -2,6 +2,11 @@ import en from './en.js';
 
 export default {
   ...en,
+  homeMenu: "मेनू",
+  schemeChat: "साथीला विचारा",
+  browseByTopic: "विषयानुसार पहा",
+  guidedHomeIntro: "जुळणाऱ्या योजना शोधण्यासाठी साइन इन करा आणि 10 मूलभूत प्रश्नांची उत्तरे द्या किंवा विषयानुसार योजना पहा.",
+  homeChatExample: "शालेय शिक्षणाच्या खर्चासाठी कोणत्या योजना मदत करू शकतात?",
   allRegions: "सर्व प्रदेश",
   agriculture: "शेती",
   allCategories: "सर्व श्रेणी",
@@ -85,7 +90,6 @@ export default {
   resultsCopied: "कॉपी झाले.",
   retry: "पुन्हा प्रयत्न करा",
   rural: "ग्रामीण",
-  schemeChat: "Ask Saathi",
   schemeMissing: "योजना सापडली नाही",
   schemes: "योजना",
   search: "शोधा",

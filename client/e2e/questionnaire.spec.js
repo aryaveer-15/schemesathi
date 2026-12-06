@@ -83,6 +83,56 @@ test('360px questionnaire supports keyboard navigation, editing and pruning with
   await expect(page.getByLabel(heading)).toHaveValue('');
 });
 
+test('basic answers can be saved, restored after sign-in, and deleted', async ({ page }) => {
+  const entries = questionnaire.filter(({ slug }) => slug === 'pmjdy');
+  let signedIn = true;
+  let saved = {};
+  const user = { id: 'fixture', name: 'Demo resident' };
+  await page.route('**/api/auth/session', route => route.fulfill({ json: { user: signedIn ? user : null } }));
+  await page.route('**/api/auth/logout', route => {
+    signedIn = false;
+    return route.fulfill({ status: 204 });
+  });
+  await page.route('**/api/auth/login', route => {
+    signedIn = true;
+    return route.fulfill({ json: { user } });
+  });
+  await page.route('**/api/eligibility/questionnaire', route => route.fulfill({ json: entries }));
+  await page.route('**/api/eligibility/matches', route => route.fulfill({
+    json: { results: entries.map(({ slug, criteria }) => ({
+      slug, ...evaluateProfile(route.request().postDataJSON().profile, criteria),
+    })) },
+  }));
+  await page.route('**/api/eligibility/saved-basics', route => {
+    switch (route.request().method()) {
+      case 'GET': return route.fulfill({ json: { answers: saved } });
+      case 'PUT': saved = route.request().postDataJSON(); break;
+      case 'DELETE': saved = {}; break;
+    }
+    return route.fulfill({ status: 204 });
+  });
+  await page.goto('/my-schemes');
+  await page.getByRole('spinbutton').fill('32');
+  await page.getByRole('button', { name: 'Show my matches' }).click();
+  expect(saved).toEqual({});
+  await page.getByRole('button', { name: 'Save basic answers to my account' }).click();
+  await expect(page.getByText('Basic answers saved to your account.')).toBeVisible();
+  expect(saved).toEqual({ 'profile:age': 32 });
+  const menu = page.getByRole('button', { name: 'Menu', exact: true });
+  if (await menu.isVisible()) await menu.click();
+  await page.getByRole('button', { name: 'Log out' }).click();
+  await expect(page.getByRole('main').getByRole('button', { name: 'Log in' })).toBeVisible();
+  await page.getByLabel('Email', { exact: true }).fill('resident@example.test');
+  await page.getByLabel('Password', { exact: true }).fill('fixture-password');
+  await page.getByRole('main').getByRole('button', { name: 'Log in' }).click();
+  await page.goto('/my-schemes');
+  await expect(page.getByRole('spinbutton')).toHaveValue('32');
+  await page.getByRole('button', { name: 'Delete saved basic answers' }).click();
+  await expect(page.getByText('Saved basic answers deleted.')).toBeVisible();
+  await page.reload();
+  await expect(page.getByRole('spinbutton')).toHaveValue('');
+});
+
 test('numeric uncertainty reaches only the matcher and keeps public access separate', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 780 });
   const entries = questionnaire.filter(({ slug }) => ['pmjdy', 'jan-aushadhi'].includes(slug));

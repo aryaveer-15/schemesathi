@@ -66,8 +66,8 @@ for (const code of ['en', 'hi', 'ur']) {
       await expect(page.locator('html')).toHaveAttribute('dir', code === 'ur' ? 'rtl' : 'ltr');
       await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(248, 244, 235)');
       await audit(page, route);
-      if (await page.getByRole('button', { name: 'Menu', exact: true }).isVisible()) {
-        const menu = page.getByRole('button', { name: 'Menu', exact: true });
+      if (await page.getByRole('button', { name: copy.homeMenu, exact: true }).isVisible()) {
+        const menu = page.getByRole('button', { name: copy.homeMenu, exact: true });
         await menu.click();
         await expect(page.getByRole('navigation')).toBeVisible();
         await audit(page, route + ' menu open');
