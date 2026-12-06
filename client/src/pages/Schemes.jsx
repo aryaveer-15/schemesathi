@@ -96,8 +96,10 @@ export default function Schemes() {
 
   return (
     <main className="page catalog-page">
-      <h1>{t('schemes')}</h1>
-      <Link to="/eligibility">{t('choose')}</Link>
+      <div className="catalog-heading">
+        <h1>{t('schemes')}</h1>
+        <Link className="primary-action" to="/eligibility">{t('choose')}</Link>
+      </div>
 
       <div className="toolbar catalog-toolbar">
         <label className="sr-only" htmlFor="scheme-search">

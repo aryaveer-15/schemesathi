@@ -98,7 +98,7 @@ test('a slow catalogue shows a static skeleton and an empty search has a recover
 });
 
 for (const code of ['hi', 'ta', 'ur']) {
-  test(`${code} catalogue typography and row layout fit 360 px`, async ({ page }) => {
+  test(`${code} catalogue typography and card layout fit 360 px`, async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 900 });
     await page.addInitScript((lang) => localStorage.setItem('schemesathi.language', lang), code);
     await page.route('**/api/schemes', (route) => route.fulfill({ json: [sampleScheme] }));
@@ -112,7 +112,7 @@ for (const code of ['hi', 'ta', 'ur']) {
     const row = page.locator('.scheme-list > li');
     await expect(row).toHaveCSS('display', 'grid');
     const [label, photo] = await Promise.all([row.locator('.scheme-card-copy').boundingBox(), row.locator('img').boundingBox()]);
-    expect(code === 'ur' ? label.x < photo.x : label.x > photo.x).toBe(true);
+    expect(label.y).toBeGreaterThanOrEqual(photo.y + photo.height - 1);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
   });
 }

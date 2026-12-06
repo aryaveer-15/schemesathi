@@ -63,7 +63,7 @@ export default function SchemeBanner({ slug, category, featured = false, priorit
   const variants = [256, 640, 960].map((width) => `${images[`./assets/responsive/${name}-${width}.webp`]} ${width}w`);
   const eager = featured || priority;
   const sizes = featured ? '(max-width: 639px) calc(100vw - 2rem), (max-width: 1216px) 45vw, 535px'
-    : 'clamp(5.5rem, 16vw, 14rem)';
+    : '(max-width: 639px) calc(100vw - 2rem), (max-width: 959px) 46vw, (max-width: 1216px) 31vw, 370px';
 
   return (
     <div className="scheme-banner">
