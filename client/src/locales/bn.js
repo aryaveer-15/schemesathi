@@ -85,7 +85,7 @@ export default {
   resultsCopied: "কপি হয়েছে।",
   retry: "আবার চেষ্টা করুন",
   rural: "গ্রামাঞ্চল",
-  schemeChat: "সহায়তা চ্যাট",
+  schemeChat: "Ask Saathi",
   schemeMissing: "প্রকল্পটি পাওয়া যায়নি",
   schemes: "প্রকল্পসমূহ",
   search: "খুঁজুন",

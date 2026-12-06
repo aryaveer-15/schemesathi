@@ -102,7 +102,7 @@ The build puts deployable files in `client/dist/`. Use the Docker workflow above
 | A question | For older checks, start with `server/legacyEligibilityChecks.js` and `client/src/eligibilityContent.js`. For profile checks use `server/profileEligibility.js` or `server/remainingEligibility.js`. Follow the key through `server/questionnaire.js` and `client/src/questionnaire.js`. For a new answer key, check server validation in `server/routes/eligibility.js` and `server/profileEligibility.js`. Check labels in the locale files and sources in `client/src/schemeQuestionSources.js`. Test the browser flow in `client/e2e/questionnaire.spec.js`. |
 | A banner or alt text | Use a photo with a known licence. Store the original WebP in `client/src/assets/schemes/` or `client/src/assets/scholarships/`, and add matching `-256.webp`, `-640.webp`, and `-960.webp` versions under `client/src/assets/responsive/`. In `client/src/SchemeBanner.jsx`, find the mapping by slug or category and edit the description for the image basename. Shared image descriptions affect every scheme using that image. |
 | A translation | Use the matching `client/src/locales/<code>.js` file and compare the key in `en.js`. Preserve placeholders and the reviewed English fallback for critical guidance until a native reviewer approves the text. Track review in `TRANSLATIONS_REVIEW.md`. Check `server/test/localisation.test.js` and `client/e2e/localisation.spec.js`. |
-| A help-chat answer | Edit topic matching and reply rules in `client/src/helpTopics.js`, answer strings in `client/src/locales/`, and how replies appear in `client/src/pages/SchemeChat.jsx`. Keep factual replies tied to catalogue entries and approved help copy. Check `client/e2e/discovery.spec.js`. |
+| An Ask Saathi answer | Edit topic matching and reply rules in `client/src/helpTopics.js`, answer strings in `client/src/locales/`, and how replies appear in `client/src/pages/SchemeChat.jsx`. Keep factual replies tied to catalogue entries and approved help copy. Check `client/e2e/discovery.spec.js`. |
 | A search synonym | Edit `client/src/searchTerms.js`. `client/src/schemeSearch.js` uses those terms. Check that the new synonym finds the intended schemes without pulling in unrelated ones. See `server/test/discovery.test.js`. |
 
 ## Changes that need extra care
@@ -202,9 +202,9 @@ Invoke-RestMethod 'https://schemesathi-qx5e.onrender.com/api/health'
 
 6. To roll back, open **Deploys**, choose the previous successful deploy, click **Rollback**, then **Rollback to this deploy**. Check health and sign-in again. Dashboard rollback disables auto-deploys. After correcting the linked branch, go to **Settings → Auto-Deploy** and restore the previous setting. Rollback reuses a retained build and does not undo MongoDB changes. [Render rollbacks](https://render.com/docs/rollbacks)
 
-## Train the Help chat model
+## Train the Ask Saathi model
 
-The Help chat runs a small text classifier in the browser. The labelled examples in `client/scripts/chat-intent-examples.json` teach the model which topic a question is about. The catalogue and existing FAQ supply the listings and facts. The model runs only when the existing rules leave a gap or when a broad girls' education request can use a state follow-up. It does not receive questionnaire answers. Chat text stays in memory for the open conversation.
+Ask Saathi runs a small text classifier in the browser. The labelled examples in `client/scripts/chat-intent-examples.json` teach the model which topic a question is about. The catalogue and existing FAQ supply the listings and facts. The model runs only when the existing rules leave a gap or when a broad girls' education request can use a state follow-up. It does not receive questionnaire answers. Chat text stays in memory for the open conversation.
 
 ```powershell
 npm.cmd --prefix client run train:chat

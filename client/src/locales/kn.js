@@ -79,7 +79,7 @@ export default {
   resultsCopied: "ನಕಲಿಸಲಾಗಿದೆ.",
   retry: "ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ",
   rural: "ಗ್ರಾಮೀಣ",
-  schemeChat: "ಸಹಾಯ ಚಾಟ್",
+  schemeChat: "Ask Saathi",
   schemeMissing: "ಯೋಜನೆ ಕಂಡುಬಂದಿಲ್ಲ",
   schemes: "ಯೋಜನೆಗಳು",
   search: "ಹುಡುಕಿ",

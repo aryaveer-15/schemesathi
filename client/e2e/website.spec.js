@@ -265,7 +265,7 @@ test('guest help chat shows official scheme links without sending chat messages'
   page.on('request', (request) => network.push([request.method(), new URL(request.url()).pathname]));
   await page.route('**/api/schemes', (route) => route.fulfill({ json: [scheme] }));
   await page.goto('/scheme-chat');
-  await expect(page.getByRole('heading', { name: 'Help chat' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Ask Saathi' })).toBeVisible();
   await page.getByRole('button', { name: 'Where do I apply?' }).click();
   await expect(page.getByRole('link', { name: 'Browse schemes' })).toBeVisible();
   await page.getByLabel('Your question', { exact: true }).fill('Where do I apply for PMUY?');
@@ -277,10 +277,10 @@ test('guest help chat shows official scheme links without sending chat messages'
   expect(network.filter(([method, path]) => method !== 'GET' || path.startsWith('/api/chat'))).toEqual([]);
 });
 
-test('the homepage Help chat prompt opens the matching answer', async ({ page }) => {
+test('the homepage Ask Saathi prompt opens the matching answer', async ({ page }) => {
   await page.route('**/api/schemes', (route) => route.fulfill({ json: [] }));
   await page.goto('/');
-  const help = page.getByRole('region', { name: 'Help chat' });
+  const help = page.getByRole('region', { name: 'Ask Saathi' });
   await expect(help).toBeVisible();
   await help.getByRole('link', { name: 'Where do I apply?' }).click();
   await expect(page).toHaveURL(/\/scheme-chat\?topic=apply$/);

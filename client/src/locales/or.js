@@ -85,7 +85,7 @@ export default {
   resultsCopied: "କପି ହୋଇଛି।",
   retry: "ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ",
   rural: "ଗ୍ରାମାଞ୍ଚଳ",
-  schemeChat: "ସହାୟତା ଚାଟ୍",
+  schemeChat: "Ask Saathi",
   schemeMissing: "ଯୋଜନା ମିଳିଲା ନାହିଁ",
   schemes: "ଯୋଜନା",
   search: "ଖୋଜନ୍ତୁ",

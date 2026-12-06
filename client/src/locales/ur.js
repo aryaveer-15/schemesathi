@@ -85,7 +85,7 @@ export default {
   resultsCopied: "کاپی ہو گیا۔",
   retry: "دوبارہ کوشش کریں",
   rural: "دیہی",
-  schemeChat: "مدد کی چیٹ",
+  schemeChat: "Ask Saathi",
   schemeMissing: "اسکیم نہیں ملی",
   schemes: "اسکیمیں",
   search: "تلاش کریں",

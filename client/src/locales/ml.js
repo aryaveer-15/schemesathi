@@ -85,7 +85,7 @@ export default {
   resultsCopied: "പകർത്തി.",
   retry: "വീണ്ടും ശ്രമിക്കുക",
   rural: "ഗ്രാമം",
-  schemeChat: "സഹായ ചാറ്റ്",
+  schemeChat: "Ask Saathi",
   schemeMissing: "പദ്ധതി കണ്ടെത്തിയില്ല",
   schemes: "പദ്ധതികൾ",
   search: "തിരയുക",

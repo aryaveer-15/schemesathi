@@ -85,7 +85,7 @@ export default {
   resultsCopied: "कॉपी झाले.",
   retry: "पुन्हा प्रयत्न करा",
   rural: "ग्रामीण",
-  schemeChat: "मदत चॅट",
+  schemeChat: "Ask Saathi",
   schemeMissing: "योजना सापडली नाही",
   schemes: "योजना",
   search: "शोधा",

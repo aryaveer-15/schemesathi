@@ -85,7 +85,7 @@ export default {
   resultsCopied: "நகலெடுக்கப்பட்டது.",
   retry: "மீண்டும் முயலுங்கள்",
   rural: "கிராமப்புறம்",
-  schemeChat: "உதவி உரையாடல்",
+  schemeChat: "Ask Saathi",
   schemeMissing: "திட்டம் கிடைக்கவில்லை",
   schemes: "திட்டங்கள்",
   search: "தேடுங்கள்",

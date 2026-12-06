@@ -93,7 +93,7 @@ export default {
   retry: "फिर से प्रयास करें",
   rural: "ग्रामीण",
   ruralHousingScheme: "प्रधानमंत्री आवास योजना ग्रामीण",
-  schemeChat: "सहायता चैट",
+  schemeChat: "Ask Saathi",
   schemeMissing: "योजना नहीं मिली",
   schemes: "योजनाएँ",
   search: "खोजें",

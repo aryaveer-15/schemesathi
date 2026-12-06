@@ -106,8 +106,8 @@ test('keyboard users can recover from account-validation errors and read only th
   expect(attempts).toBe(1);
   await audit(page, 'account errors');
 
-  await page.getByRole('navigation').getByRole('link', { name: 'Help chat' }).click();
-  await expect(page.getByRole('heading', { name: 'Help chat', exact: true })).toBeFocused();
+  await page.getByRole('navigation').getByRole('link', { name: 'Ask Saathi' }).click();
+  await expect(page.getByRole('heading', { name: 'Ask Saathi', exact: true })).toBeFocused();
   const composer = page.getByRole('textbox', { name: 'Your question' });
   await composer.fill('How do I apply?');
   await page.getByRole('button', { name: 'Send' }).focus();

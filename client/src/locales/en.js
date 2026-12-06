@@ -189,7 +189,7 @@ export default {
   ruralHousingScheme: "PMAY Gramin rural housing",
   sakshamDisability: "Do you have a disability certificate showing at least 40% disability?",
   savings: "Do you have a bank or post office savings account?",
-  schemeChat: "Help chat",
+  schemeChat: "Ask Saathi",
   schemeMissing: "Scheme not found",
   schemes: "Schemes",
   schoolScreening: "For school-age children, does the child attend a government or government-aided school?",
