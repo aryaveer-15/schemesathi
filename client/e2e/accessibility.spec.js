@@ -34,6 +34,7 @@ for (const code of ['en', 'hi', 'ur']) {
     const copy = dictionaries[code];
     const plan = questionnaire.filter(({ slug }) => ['pmjdy', 'jan-aushadhi'].includes(slug));
     await page.setViewportSize({ width: 360, height: 800 });
+    await page.emulateMedia({ colorScheme: 'dark' });
     await page.addInitScript((language) => {
       localStorage.setItem('schemesathi.language', language);
     }, code);
@@ -63,12 +64,13 @@ for (const code of ['en', 'hi', 'ur']) {
       if (loaded) await expect(page.locator(loaded)).toBeVisible();
       await expect(page.locator('html')).toHaveAttribute('lang', code);
       await expect(page.locator('html')).toHaveAttribute('dir', code === 'ur' ? 'rtl' : 'ltr');
+      await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(248, 244, 235)');
       await audit(page, route);
-      if (route === '/') {
+      if (await page.getByRole('button', { name: 'Menu', exact: true }).isVisible()) {
         const menu = page.getByRole('button', { name: 'Menu', exact: true });
         await menu.click();
         await expect(page.getByRole('navigation')).toBeVisible();
-        await audit(page, 'homepage menu open');
+        await audit(page, route + ' menu open');
         await page.keyboard.press('Escape');
         await expect(menu).toBeFocused();
         await expect(menu).toHaveAttribute('aria-expanded', 'false');
@@ -115,6 +117,8 @@ test('keyboard users can recover from account-validation errors and read only th
   expect(attempts).toBe(1);
   await audit(page, 'account errors');
 
+  const menu = page.getByRole('button', { name: 'Menu', exact: true });
+  if (await menu.isVisible()) await menu.click();
   await page.getByRole('navigation').getByRole('link', { name: 'Ask Saathi' }).click();
   await expect(page.getByRole('heading', { name: 'Ask Saathi', exact: true })).toBeFocused();
   const composer = page.getByRole('textbox', { name: 'Your question' });

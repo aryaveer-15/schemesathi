@@ -75,13 +75,12 @@ export default function App() {
   const lastPathRef = useRef(pathname);
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButton = useRef(null);
-  const isHome = pathname === '/';
 
   return (
     <div className="app">
       <a className="skip-link" href="#content">{t('skip')}</a>
-      <header className={isHome ? 'header home-header' : 'header'} onKeyDown={(event) => {
-        if (isHome && menuOpen && event.key === 'Escape') {
+      <header className="header" onKeyDown={(event) => {
+        if (menuOpen && event.key === 'Escape') {
           setMenuOpen(false);
           menuButton.current?.focus();
         }
@@ -97,10 +96,10 @@ export default function App() {
             ))}
           </select>
         </label>
-        {isHome && <button type="button" className="home-menu secondary-action" aria-controls="site-navigation"
+        <button type="button" className="site-menu secondary-action" aria-controls="site-navigation"
           aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)} ref={menuButton}>
           <ReviewText reviewKey="homeMenu" />
-        </button>}
+        </button>
         <nav className="nav" id="site-navigation" data-open={menuOpen} onClick={(event) => {
           if (event.target.closest('a')) setMenuOpen(false);
         }}>

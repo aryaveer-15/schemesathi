@@ -390,8 +390,10 @@ test('cookie sign-in survives reload, failed logout offers retry, successful log
   await page.getByLabel('Email', { exact: true }).fill('resident@example.org');
   await page.getByLabel('Password', { exact: true }).fill('fixture-password');
   await page.getByRole('main').getByRole('button', { name: 'Log in' }).click();
+  if (await page.getByRole('button', { name: 'Menu', exact: true }).isVisible()) await page.getByRole('button', { name: 'Menu', exact: true }).click();
   await expect(page.getByText(user.name)).toBeVisible();
   await page.reload();
+  if (await page.getByRole('button', { name: 'Menu', exact: true }).isVisible()) await page.getByRole('button', { name: 'Menu', exact: true }).click();
   await expect(page.getByText(user.name)).toBeVisible();
   expect((await context.cookies()).find((cookie) => cookie.value === token)?.httpOnly).toBe(true);
   expect(await page.evaluate(() => JSON.stringify([localStorage, sessionStorage, location.href]))).not.toContain(token);
@@ -436,7 +438,7 @@ for (const [path, selector] of [['/', '.home-intro'], ['/schemes', '.scheme-list
       await expect(logout).toBeAttached();
       if (path === '/my-schemes') await expect(page.locator('#question-heading')).toBeVisible();
       expect((await content.boundingBox()).y).toBe(top);
-      if (path === '/') await page.getByRole('button', { name: 'Menu', exact: true }).click();
+      await page.getByRole('button', { name: 'Menu', exact: true }).click();
       await expect(logout).toBeVisible();
     } finally {
       releaseSession();

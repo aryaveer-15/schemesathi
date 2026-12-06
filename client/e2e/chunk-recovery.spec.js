@@ -14,6 +14,7 @@ test('a failed lazy route keeps navigation available and reloads successfully', 
   if (await menu.isVisible()) await menu.click();
   await page.getByRole('navigation').getByRole('link', { name: 'Schemes', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Information unavailable' })).toBeFocused();
+  if (await menu.isVisible()) await menu.click();
   await expect(page.getByRole('navigation')).toBeVisible();
   await page.unroute(chunk);
   await page.getByRole('button', { name: 'Try again' }).click();
