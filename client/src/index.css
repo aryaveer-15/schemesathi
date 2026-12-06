@@ -1,5 +1,5 @@
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
 
   --background: #f8f4eb;
   --surface: #fffdf8;
@@ -92,7 +92,8 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not(:has(.home-page)) {
+    color-scheme: dark;
     --background: #1a1226;
     --surface: #261b35;
     --ink: #fff5e9;

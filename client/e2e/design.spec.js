@@ -53,6 +53,8 @@ test('text, control edges and focus tokens meet AA against their light and dark 
     const hero = page.getByRole('region', { name: 'Find government schemes' });
     await expect(hero).toHaveCSS('background-image', 'none');
     await expect(page.locator('body')).toHaveCSS('background-image', 'none');
+    await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(248, 244, 235)');
+    await expect(page.locator('html')).toHaveCSS('color-scheme', 'light');
     await page.keyboard.press('Tab');
     await expect(page.getByRole('link', { name: 'Skip to content' })).toBeFocused();
     await expect(page.getByRole('link', { name: 'Skip to content' })).toHaveCSS('outline-color', toRgb(colors.focus));
@@ -64,6 +66,11 @@ test('text, control edges and focus tokens meet AA against their light and dark 
     await expect(mainAction).toHaveCSS('transition-property', 'none');
     await page.locator('body').click({ position: { x: 1, y: 1 } });
   }
+  await page.route('**/api/schemes', (route) => route.fulfill({ json: [] }));
+  await page.getByRole('link', { name: 'Browse schemes', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Schemes', exact: true })).toBeVisible();
+  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(26, 18, 38)');
+  await expect(page.locator('html')).toHaveCSS('color-scheme', 'dark');
 });
 
 test('a slow catalogue shows a static skeleton and an empty search has a recovery action', async ({ page }) => {
