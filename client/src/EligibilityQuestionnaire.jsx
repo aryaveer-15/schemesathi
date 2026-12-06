@@ -175,18 +175,18 @@ export default function EligibilityQuestionnaire({ entries, requestedScheme, onC
   if (result) {
     const basicAnswers = Object.fromEntries(result.records.filter(({ id }) => core.some((question) => question.id === id))
       .map(({ id, value }) => [id, value]));
-    return <>
-      {onSaveBasics && Object.keys(basicAnswers).length > 0 &&
-        <button type="button" className="secondary-action" disabled={saving} onClick={() => onSaveBasics(basicAnswers)}>
+    const saveAction = onSaveBasics && Object.keys(basicAnswers).length > 0
+      ? <button type="button" className="secondary-action" disabled={saving} onClick={() => onSaveBasics(basicAnswers)}>
           <ReviewText reviewKey="saveBasicAnswers" />
-        </button>}
-      <EligibilityResults data={result} entries={entries} heading={heading} single={single} onEdit={editAnswers}
+        </button>
+      : null;
+    return <EligibilityResults data={result} entries={entries} heading={heading} single={single} onEdit={editAnswers}
+      saveAction={saveAction}
       onNarrow={followUpCategories.length ? () => {
         setRecords(result.records);
         setCategories([]);
         setStage('choose');
-      } : undefined} />
-    </>;
+      } : undefined} />;
   }
   if (!current) return single ? null : (
     <section className="card eligibility-wizard" aria-labelledby="question-heading">

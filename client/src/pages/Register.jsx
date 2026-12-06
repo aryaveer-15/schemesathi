@@ -1,3 +1,4 @@
+import ReviewText from '../ReviewText';
 import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { api } from '../api';
@@ -39,10 +40,13 @@ export default function Register() {
   }
 
   return (
-    <main className="page">
+    <main className="page account-page">
+      <div className="account-intro">
+        <h1>{t('register')}</h1>
+        <ReviewText as="p" reviewKey="registerPageIntro" />
+      </div>
       <form className="card form" noValidate onSubmit={handleSubmit}
         onChange={() => { if (feedback?.fields && Object.keys(feedback.fields).length) setFeedback(null); }}>
-        <h1>{t('register')}</h1>
         <FormFeedback feedback={feedback} />
         <label>
           {t('name')}

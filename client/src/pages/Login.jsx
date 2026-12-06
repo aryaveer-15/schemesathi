@@ -1,3 +1,4 @@
+import ReviewText from '../ReviewText';
 import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { api } from '../api';
@@ -39,10 +40,13 @@ export default function Login() {
   }
 
   return (
-    <main className="page">
+    <main className="page account-page">
+      <div className="account-intro">
+        <h1>{t('login')}</h1>
+        <ReviewText as="p" reviewKey="loginPageIntro" />
+      </div>
       <form className="card form" noValidate onSubmit={handleSubmit}
         onChange={() => { if (feedback?.fields && Object.keys(feedback.fields).length) setFeedback(null); }}>
-        <h1>{t('login')}</h1>
         <FormFeedback feedback={feedback} />
         <label>
           {t('email')}

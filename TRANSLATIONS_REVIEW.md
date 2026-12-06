@@ -733,3 +733,16 @@ Draft interface translations published for native review.
 | ur | browseByTopic | موضوع کے لحاظ سے دیکھیں |
 | ur | guidedHomeIntro | موزوں اسکیمیں تلاش کرنے کے لیے سائن اِن کریں اور 10 بنیادی سوالوں کے جواب دیں، یا موضوع کے لحاظ سے اسکیمیں دیکھیں۔ |
 | ur | homeChatExample | اسکول کی پڑھائی کے اخراجات میں کون سی اسکیمیں مدد کر سکتی ہیں؟ |
+
+## Scheme detail and guided flow layout copy
+
+English is displayed until reviewed.
+
+- `cataloguePageIntro`
+- `loginPageIntro`
+- `registerPageIntro`
+- `chatAskAbout`
+- `resultGuideTitle`
+- `resultGuideIntro`
+- `applicationPageHeading`
+- `schemeDocumentsHeading`

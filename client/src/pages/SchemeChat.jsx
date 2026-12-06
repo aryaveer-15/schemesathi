@@ -18,7 +18,9 @@ export default function SchemeChat() {
   const initialTopic = params.get('topic');
   const { state } = useLocation();
   const { t } = useLang();
-  const initialDraft = state?.educationExample ? t('homeChatExample') : '';
+  const initialDraft = state?.schemeExample
+    ? t('helpApply') + ' ' + state.schemeExample
+    : state?.educationExample ? t('homeChatExample') : '';
   return <ChatPanel key={initialTopic} initialTopic={initialTopic} initialDraft={initialDraft} />;
 }
 
@@ -75,77 +77,82 @@ function ChatPanel({ initialTopic, initialDraft }) {
   }
 
   return (
-    <main className="page">
+    <main className="page chat-page">
       <h1>{t('schemeChat')}</h1>
       <p>{t('chatIntro')}</p>
       <ReviewText as="p" reviewKey="aiChatIntro" />
       <div className="sr-only" role="status" lang={announcementLang}>
         {announcement}
       </div>
-      <div className="eligibility-form">
-        {messages.map(({ message, label, reply }, index) => (
-          <div className="chat-turn" key={index}>
-            <article className="card chat-message chat-message-question" dir="auto">
-              <strong>{t('chatQuestion')}</strong>
-              <p>{label ? t(label) : message}</p>
-            </article>
-            <article className="card chat-message chat-message-answer">
-              <strong>{t('schemeChat')}</strong>
-              {reply.schemes ? (
-                <>
-                  {reply.unsure && <p lang="en" dir="ltr">{unknownAnswer}</p>}
-                  {reply.schemes.map((scheme) => <SchemeReply key={scheme.slug} scheme={scheme} />)}
-                  {reply.suggested && <p><Link to={'/schemes?' + new URLSearchParams({
-                    suggested: reply.suggested.join(','),
-                  })}>{t('browse')}</Link></p>}
-                  <TranslationNotice />
-                  <ReviewText as="p" reviewKey="disclaimer" />
-                </>
-              ) : reply.askRegion ? (
-                <>
-                  <ReviewText as="p" reviewKey="aiChatAskState" />
-                  {index === messages.length - 1 && (
-                    <div className="chat-topics">
-                      {[...reply.askRegion, 'All India'].map((state) => (
-                        <button key={state} type="button" className="secondary-action" onClick={() => {
-                          respond(stateLabel(state, t));
-                          composer.current?.focus();
-                        }}>{stateLabel(state, t)}</button>
-                      ))}
-                    </div>
-                  )}
-                </>
-              ) : <TopicReply topic={reply.topic} />}
-            </article>
-          </div>
-        ))}
-      </div>
-      <div className="chat-topics">
-        {Object.entries(helpTopics).map(([key, { label }]) => (
-          <button type="button" key={key} className="secondary-action"
-            onClick={() => addReply(t(label), { topic: key })}>{t(label)}</button>
-        ))}
-      </div>
-      <details className="card eligibility-form match-section">
-        <summary>{t('schemes')}</summary>
-        <div className="chat-topics">
-          {Object.keys(schemeQuestions).map((slug) => catalog.find((scheme) => scheme.slug === slug))
-            .filter(Boolean).map((scheme) => (
-              <button type="button" className="secondary-action" key={scheme.slug}
-                onClick={() => addReply(localizedScheme(scheme, 'title', lang), { schemes: [scheme], named: true })}>
-                {localizedScheme(scheme, 'title', lang)}
-              </button>
+      <div className="chat-layout">
+        <div className="card chat-conversation">
+            {messages.map(({ message, label, reply }, index) => (
+              <div className="chat-turn" key={index}>
+                <article className="card chat-message chat-message-question" dir="auto">
+                  <strong>{t('chatQuestion')}</strong>
+                  <p>{label ? t(label) : message}</p>
+                </article>
+                <article className="card chat-message chat-message-answer">
+                  <strong>{t('schemeChat')}</strong>
+                  {reply.schemes ? (
+                    <>
+                      {reply.unsure && <p lang="en" dir="ltr">{unknownAnswer}</p>}
+                      {reply.schemes.map((scheme) => <SchemeReply key={scheme.slug} scheme={scheme} />)}
+                      {reply.suggested && <p><Link to={'/schemes?' + new URLSearchParams({
+                        suggested: reply.suggested.join(','),
+                      })}>{t('browse')}</Link></p>}
+                      <TranslationNotice />
+                      <ReviewText as="p" reviewKey="disclaimer" />
+                    </>
+                  ) : reply.askRegion ? (
+                    <>
+                      <ReviewText as="p" reviewKey="aiChatAskState" />
+                      {index === messages.length - 1 && (
+                        <div className="chat-topics">
+                          {[...reply.askRegion, 'All India'].map((state) => (
+                            <button key={state} type="button" className="secondary-action" onClick={() => {
+                              respond(stateLabel(state, t));
+                              composer.current?.focus();
+                            }}>{stateLabel(state, t)}</button>
+                          ))}
+                        </div>
+                      )}
+                    </>
+                  ) : <TopicReply topic={reply.topic} />}
+                </article>
+              </div>
             ))}
+          <form className="form eligibility-form chat-form" onSubmit={sendQuestion}>
+            <label>
+              {t('chatQuestion')}
+              <textarea ref={composer} dir="auto" rows={3} maxLength={240} autoComplete="off" value={question}
+                onChange={(event) => setQuestion(event.target.value)} />
+            </label>
+            <button type="submit" disabled={!question.trim()}>{t('chatSend')}</button>
+          </form>
         </div>
-      </details>
-      <form className="form eligibility-form chat-form" onSubmit={sendQuestion}>
-        <label>
-          {t('chatQuestion')}
-          <textarea ref={composer} dir="auto" rows={3} maxLength={240} autoComplete="off" value={question}
-            onChange={(event) => setQuestion(event.target.value)} />
-        </label>
-        <button type="submit" disabled={!question.trim()}>{t('chatSend')}</button>
-      </form>
+        <aside className="chat-guide">
+          <ReviewText as="h2" reviewKey="chatAskAbout" />
+          <div className="chat-topics">
+            {Object.entries(helpTopics).map(([key, { label }]) => (
+              <button type="button" key={key} className="secondary-action"
+                onClick={() => addReply(t(label), { topic: key })}>{t(label)}</button>
+            ))}
+          </div>
+          <details className="card eligibility-form match-section">
+            <summary>{t('schemes')}</summary>
+            <div className="chat-topics">
+              {Object.keys(schemeQuestions).map((slug) => catalog.find((scheme) => scheme.slug === slug))
+                .filter(Boolean).map((scheme) => (
+                  <button type="button" className="secondary-action" key={scheme.slug}
+                    onClick={() => addReply(localizedScheme(scheme, 'title', lang), { schemes: [scheme], named: true })}>
+                    {localizedScheme(scheme, 'title', lang)}
+                  </button>
+                ))}
+            </div>
+          </details>
+        </aside>
+      </div>
       {user && <p><Link to="/my-schemes">{t('findSchemes')}</Link></p>}
     </main>
   );

@@ -97,7 +97,10 @@ export default function Schemes() {
   return (
     <main className="page catalog-page">
       <div className="catalog-heading">
-        <h1>{t('schemes')}</h1>
+        <div>
+          <h1>{t('schemes')}</h1>
+          <ReviewText as="p" reviewKey="cataloguePageIntro" />
+        </div>
         <Link className="primary-action" to="/eligibility">{t('choose')}</Link>
       </div>
 

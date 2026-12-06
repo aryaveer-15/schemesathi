@@ -1,6 +1,7 @@
 const express = require('express');
 const Scheme = require('../models/Scheme');
 const applicationDirections = require('../applicationDirections');
+const { documentChecklists } = require('../questionnaire');
 const { rules } = require('../profileEligibility');
 const { verificationKind } = require('../schemeVerification');
 const { boundedText, hasOnlyFields } = require('../requestValidation');
@@ -66,6 +67,7 @@ router.get('/:id', async (req, res, next) => {
     if (!scheme) return res.status(404).json({ error: 'Scheme not found' });
     const published = publishedScheme(scheme);
     if (Object.hasOwn(applicationDirections, scheme.slug)) published.application = applicationDirections[scheme.slug];
+    if (Object.hasOwn(documentChecklists, scheme.slug)) published.documents = documentChecklists[scheme.slug];
     res.json(published);
   } catch (err) {
     next(err);

@@ -134,8 +134,10 @@ export default function App() {
                 <Route path="/eligibility" element={<Eligibility />} />
                 <Route path="/my-schemes" element={
                   user || status === 'loading' ? <main className="page questionnaire-page">
-                    <h1>{t('findSchemes')}</h1>
-                    <ReviewText as="p" reviewKey="savedBasicsIntro" />
+                    <div className="questionnaire-intro">
+                      <h1>{t('findSchemes')}</h1>
+                      <ReviewText as="p" reviewKey="savedBasicsIntro" />
+                    </div>
                     <Suspense fallback={<LoadingState variant="questionnaire" />}>
                       <FindSchemes key={user?.id ?? user?.email} authenticated={Boolean(user)} />
                     </Suspense>

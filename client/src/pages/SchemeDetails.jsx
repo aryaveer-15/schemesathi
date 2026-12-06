@@ -31,6 +31,9 @@ function SchemeDetailsContent({ id }) {
   const hasForm = scheme && Object.hasOwn(schemeQuestions, scheme.slug);
   const hasProfile = scheme?.eligibilityMode === 'profile';
   const publicAccess = scheme?.eligibilityMode === 'public';
+  const applicationUrl = scheme?.application?.online && /^https?:\/\//i.test(scheme.application.url ?? '')
+    ? scheme.application.url
+    : null;
   const verifiedAt = scheme?.lastVerifiedAt ? new Date(scheme.lastVerifiedAt) : null;
   const verifiedDate = verifiedAt && Number.isFinite(verifiedAt.getTime()) ? verifiedAt : null;
   const verificationMessage = verificationMessages[scheme?.verificationKind];
@@ -108,6 +111,17 @@ function SchemeDetailsContent({ id }) {
               <h1>{localizedScheme(scheme, 'title', lang)}</h1>
               <TranslationNotice />
               <ReviewText as="p" reviewKey={'summary.' + scheme.slug} source={localizedScheme(scheme, 'summary', 'en')} />
+              <div className="scheme-actions">
+                {hasForm && <Link className="primary-action" to={`/eligibility?scheme=${encodeURIComponent(scheme.slug)}`}><ReviewText reviewKey="checkThisScheme" /></Link>}
+                {hasProfile && <Link className="primary-action" to={`/my-schemes?scheme=${encodeURIComponent(scheme.slug)}`}><ReviewText reviewKey="checkThisScheme" /></Link>}
+                {applicationUrl ? (
+                  <a href={applicationUrl} target="_blank" rel="noreferrer">{t('openOfficialPortal')}</a>
+                ) : /^(https?:\/\/)/i.test(scheme.sourceUrl ?? '') && (
+                  <a href={scheme.sourceUrl} target="_blank" rel="noreferrer">
+                    {t(hasForm || hasProfile || publicAccess ? 'officialScheme' : 'officialCheck')}
+                  </a>
+                )}
+              </div>
               <p className="scheme-verification">
                 {verifiedDate && <>{t('lastVerified')}{' · '}</>}
                 {verifiedDate
@@ -120,35 +134,54 @@ function SchemeDetailsContent({ id }) {
             <SchemeBanner slug={scheme.slug} category={scheme.category} featured disabled={scheme.bannerDisabled} />
           </div>
           <div className="scheme-body">
-            {(verificationMessage || scheme.eligibilityRequirements?.length > 0) && (
-              <div className="scheme-criteria">
-                {verificationMessage && <p className="verification-note">
-                  <ReviewText as="strong" reviewKey={verificationMessage} />
-                </p>}
-                {scheme.eligibilityRequirements?.length > 0 && (
-                  <section aria-labelledby="scheme-requirements">
-                    <h2 id="scheme-requirements">{t('eligibilityRequirements')}</h2>
-                    <ul lang="en" dir="ltr">{scheme.eligibilityRequirements.map((requirement, index) => (
-                      <li key={index}><ReviewText reviewKey={'criterion.' + scheme.slug + '.' + index} source={requirement.en} /></li>
+            <div className="scheme-sections">
+              {(verificationMessage || scheme.eligibilityRequirements?.length > 0) && (
+                <div className="scheme-criteria">
+                  {verificationMessage && <p className="verification-note">
+                    <ReviewText as="strong" reviewKey={verificationMessage} />
+                  </p>}
+                  {scheme.eligibilityRequirements?.length > 0 && (
+                    <section aria-labelledby="scheme-requirements">
+                      <h2 id="scheme-requirements">{t('eligibilityRequirements')}</h2>
+                      <ul lang="en" dir="ltr">{scheme.eligibilityRequirements.map((requirement, index) => (
+                        <li key={index}><ReviewText reviewKey={'criterion.' + scheme.slug + '.' + index} source={requirement.en} /></li>
+                      ))}</ul>
+                      {/^https:\/\//i.test(scheme.eligibilitySourceUrl ?? '') && (
+                        <p><a href={scheme.eligibilitySourceUrl} target="_blank" rel="noreferrer">{t('eligibilitySource')}</a></p>
+                      )}
+                    </section>
+                  )}
+                </div>
+              )}
+              <div className="scheme-next">
+                <section aria-labelledby="scheme-documents">
+                  <ReviewText as="h2" id="scheme-documents" reviewKey="schemeDocumentsHeading" />
+                  {scheme.documents ? <>
+                    {scheme.documents.scope && <ReviewText as="p" reviewKey={'document.' + scheme.slug + '.scope'} source={scheme.documents.scope} />}
+                    <ul lang="en" dir="ltr">{scheme.documents.items.map((item, index) => (
+                      <li key={item}><ReviewText reviewKey={'document.' + scheme.slug + '.' + index} source={item} /></li>
                     ))}</ul>
-                    {/^https:\/\//i.test(scheme.eligibilitySourceUrl ?? '') && (
-                      <p><a href={scheme.eligibilitySourceUrl} target="_blank" rel="noreferrer">{t('eligibilitySource')}</a></p>
+                    <p><a href={scheme.documents.sourceUrl} target="_blank" rel="noreferrer">{t('documentSource')}</a></p>
+                  </> : <ReviewText as="p" reviewKey="documentFallback" />}
+                </section>
+                {(publicAccess || scheme.application?.online || scheme.application?.visit) && (
+                  <section aria-labelledby="scheme-application">
+                    <ReviewText as="h2" id="scheme-application" reviewKey="applicationPageHeading" />
+                    {publicAccess && <ReviewText as="p" reviewKey="publicSchemeAccess" />}
+                    <ApplicationDirections application={scheme.application} slug={scheme.slug} showHeading={false} showOnlineLink={!applicationUrl} />
+                    {applicationUrl && /^https?:\/\//i.test(scheme.sourceUrl ?? '') && (
+                      <p><a href={scheme.sourceUrl} target="_blank" rel="noreferrer">{t('officialScheme')}</a></p>
                     )}
                   </section>
                 )}
               </div>
-            )}
-            <div className="scheme-next">
-              {hasForm && <p><Link className="primary-action" to={`/eligibility?scheme=${encodeURIComponent(scheme.slug)}`}><ReviewText reviewKey="checkThisScheme" /></Link></p>}
-              {hasProfile && <p><Link className="primary-action" to={`/my-schemes?scheme=${encodeURIComponent(scheme.slug)}`}><ReviewText reviewKey="checkThisScheme" /></Link></p>}
-              {publicAccess && <ReviewText as="p" reviewKey="publicSchemeAccess" />}
-              <ApplicationDirections application={scheme.application} slug={scheme.slug} />
-              {/^(https?:\/\/)/i.test(scheme.sourceUrl ?? '') && (
-                <p><a href={scheme.sourceUrl} target="_blank" rel="noreferrer">
-                  {t(hasForm || hasProfile || publicAccess ? 'officialScheme' : 'officialCheck')}
-                </a></p>
-              )}
             </div>
+            <aside className="scheme-help">
+              <h2>{t('schemeChat')}</h2>
+              <Link to="/scheme-chat" state={{ schemeExample: localizedScheme(scheme, 'title', lang) }}>
+                {t('helpApply')} <span className="direction-arrow" aria-hidden="true">→</span>
+              </Link>
+            </aside>
           </div>
           <ReviewText as="p" className="disclaimer" reviewKey="disclaimer" />
         </article>

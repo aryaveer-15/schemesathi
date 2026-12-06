@@ -24,6 +24,8 @@ export const criticalKeys = new Set([
   'disclaimer', 'documentChecklist', 'documentFallback', 'documentSource',
   'eligibilitySource', 'expectedAnswer', 'familyException', 'healthScope', 'helpApplyAnswer',
   'checkThisScheme', 'pendingSourceReview', 'incompleteMatchHint',
+  'cataloguePageIntro', 'loginPageIntro', 'registerPageIntro', 'chatAskAbout',
+  'resultGuideTitle', 'resultGuideIntro', 'applicationPageHeading', 'schemeDocumentsHeading',
   'savedBasicsIntro', 'saveBasicAnswers', 'deleteBasicAnswers', 'basicAnswersSaved',
   'basicAnswersDeleted', 'basicAnswersSaveFailed',
   'aiChatIntro', 'aiChatAskState',

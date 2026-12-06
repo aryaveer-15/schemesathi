@@ -77,7 +77,7 @@ export default function FindSchemes({ authenticated }) {
     if (!Object.hasOwn(saved, question.id)) break;
     initialRecords.push({ ...question, value: saved[question.id] });
   }
-  return <>
+  return <div className="questionnaire-content">
     {Object.keys(saved).length > 0 && <button type="button" className="secondary-action" disabled={saving}
       onClick={() => changeSaved('DELETE')}>
       <ReviewText reviewKey="deleteBasicAnswers" />
@@ -86,5 +86,5 @@ export default function FindSchemes({ authenticated }) {
     <EligibilityQuestionnaire key={JSON.stringify([requestedScheme, version])}
       entries={entries} requestedScheme={requestedScheme} onCheck={check} initialRecords={initialRecords}
       onSaveBasics={(answers) => changeSaved('PUT', answers)} saving={saving} />
-  </>;
+  </div>;
 }

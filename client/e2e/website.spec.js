@@ -68,11 +68,17 @@ test('home, keyboard navigation, catalog and eligibility result', async ({ page 
 test('scheme details show the last review and where users must verify eligibility', async ({ page }) => {
   let lastVerifiedAt = null;
   let verificationKind = 'list-and-local';
+  const applicationUrl = 'https://www.pmuy.gov.in/ujjwala2.html';
   await page.route(`**/api/schemes/${scheme._id}`, (route) =>
-    route.fulfill({ json: { ...scheme, lastVerifiedAt, verificationKind } }));
+    route.fulfill({ json: {
+      ...scheme, lastVerifiedAt, verificationKind,
+      application: { online: 'Follow the steps on the application portal.', url: applicationUrl },
+    } }));
   await page.goto(`/schemes/${scheme._id}`);
   await expect(page.getByText('Scheme details are awaiting review. Check the official source before applying.')).toBeVisible();
   await expect(page.getByText('Check the official list and confirm your eligibility with the relevant local office.')).toBeVisible();
+  await expect(page.locator('.scheme-actions').getByRole('link', { name: 'Open the official portal' })).toHaveAttribute('href', applicationUrl);
+  await expect(page.getByRole('region', { name: 'How to apply' })).toContainText('Follow the steps on the application portal.');
 
   lastVerifiedAt = '2026-11-25T00:00:00.000Z';
   verificationKind = null;

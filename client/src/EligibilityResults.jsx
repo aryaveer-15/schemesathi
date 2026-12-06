@@ -40,7 +40,7 @@ function reasonsFor(entry, result, values) {
   });
 }
 
-export default function EligibilityResults({ data, entries, onEdit, heading, single, onNarrow }) {
+export default function EligibilityResults({ data, entries, onEdit, heading, single, onNarrow, saveAction }) {
   const { lang, t } = useLang();
   const [shareOpen, setShareOpen] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -79,94 +79,106 @@ export default function EligibilityResults({ data, entries, onEdit, heading, sin
         hasIncompleteMatches && onNarrow ? 'incompleteMatchHint' : 'basicMatchesNotice'
       } />}
       <ReviewText as="p" reviewKey="preliminaryResultNotice" />
-      <div className="wizard-actions result-controls">
-        {onNarrow && <button type="button" onClick={onNarrow}><ReviewText reviewKey="narrowMatches" /></button>}
-        <button type="button" className="primary-action" onClick={onEdit}>{t('editAnswers')}</button>
-        <button type="button" className="secondary-action" onClick={() => window.print()}>{t('printResults')}</button>
-        {shareText && (
-          <button type="button" className="secondary-action" aria-expanded={shareOpen} aria-controls="scheme-share-text"
-            onClick={() => { setShareOpen(!shareOpen); setCopied(false); }}>{t('shareResults')}</button>
-        )}
-      </div>
-      <div className="result-controls share-results" id="scheme-share-text" hidden={!shareOpen}>
-        <label htmlFor="shared-schemes">{t('shareOnlySchemes')}</label>
-        <textarea id="shared-schemes" rows={5} readOnly value={shareText} onFocus={(event) => event.target.select()} />
-        <button type="button" className="secondary-action" onClick={copyResults}>{t('copyResults')}</button>
-        <p role="status">{copied && t('resultsCopied')}</p>
-      </div>
-      {!results.length && <p className="card empty-state" role="status">{t('noSchemes')}</p>}
-      {buckets.map(([bucket, label]) => {
-        const group = results.filter((result) => result.bucket === bucket);
-        if (!group.length) return null;
-        return (
-          <section className="match-results-group" data-result={bucket} key={bucket}>
-            <ReviewText as="h3" reviewKey={label} />
-            {group.map((result) => {
-              const { entry, source, title, values, nextSteps, verification, documents } = result;
-              const reasons = reasonsFor(entry, result, values);
-              const expandReasons = single || reasons.length === 1 || reasons.some(({ key }) => values[key] === 'unknown');
-              const firstReason = expandReasons ? null : reasons[0];
-              const remainingReasons = firstReason ? reasons.slice(1) : reasons;
-              const matched = result.checks.find(check => check.status === 'matched');
-              const scope = schemeScopeKey(entry.slug);
-              const note = { list: 'verifyOfficialList', local: 'verifyLocally', 'list-and-local': 'verifyListAndLocally' }[entry.verificationKind];
-              return (
-                <article className="match-result-card" key={entry.slug}>
-                  <h4>{title}</h4>
-                  {matched && ['matched', 'review'].includes(bucket) && <p className="match-evidence">
-                    <ReviewText as="strong" reviewKey="matchedCheck" />{' · '}
-                    <ReviewText reviewKey={questionReviewKey(entry, matched.key)} source={questionLabel(entry, matched.key, matched.question)} />
-                  </p>}
-                  {scope && <ReviewText as="p" reviewKey={scope} />}
-                  {bucket === 'public' && <ReviewText as="p" reviewKey="publicSchemeAccess" />}
-                  {reasons.length > 0 && (
-                    <details open={expandReasons || undefined}
-                      className="result-reasons">
-                      <summary>{t('resultReasons')}{firstReason && <>
-                        {' · '}<ReviewText reviewKey={firstReason.reason} values={firstReason.substitutions} />{' '}
-                        {firstReason.range && <><ReviewText reviewKey={firstReason.range} values={firstReason.substitutions} />{' '}</>}
-                        <ReviewText reviewKey={questionReviewKey(entry, firstReason.key)} source={firstReason.question} />
-                      </>}</summary>
-                      <ul lang="en" dir="ltr">{remainingReasons.map(({ key, question, reason, range, substitutions }) => (
-                        <li key={key}>
-                          <ReviewText as="strong" reviewKey={reason} values={substitutions} />{' '}
-                          {range && <><ReviewText as="strong" reviewKey={range} values={substitutions} />{' '}</>}
-                          <ReviewText reviewKey={questionReviewKey(entry, key)} source={question} />
-                        </li>
-                      ))}</ul>
-                      {entry.slug === 'sukanya-samriddhi-yojana' && values.familyAccounts === 'yes' && (
-                        <ReviewText as="p" reviewKey="familyException" />
+      <div className="result-layout">
+        {(onNarrow || saveAction) && <aside className="result-guide result-controls">
+          {onNarrow && <>
+            <ReviewText as="h3" reviewKey="resultGuideTitle" />
+            <ReviewText as="p" reviewKey="resultGuideIntro" />
+            <button type="button" className="primary-action" onClick={onNarrow}><ReviewText reviewKey="narrowMatches" /></button>
+          </>}
+          {saveAction}
+        </aside>}
+        <div className="result-list">
+          <div className="wizard-actions result-controls">
+            <button type="button" className="secondary-action" onClick={onEdit}>{t('editAnswers')}</button>
+            <button type="button" className="secondary-action" onClick={() => window.print()}>{t('printResults')}</button>
+            {shareText && (
+              <button type="button" className="secondary-action" aria-expanded={shareOpen} aria-controls="scheme-share-text"
+                onClick={() => { setShareOpen(!shareOpen); setCopied(false); }}>{t('shareResults')}</button>
+            )}
+          </div>
+          <div className="result-controls share-results" id="scheme-share-text" hidden={!shareOpen}>
+            <label htmlFor="shared-schemes">{t('shareOnlySchemes')}</label>
+            <textarea id="shared-schemes" rows={5} readOnly value={shareText} onFocus={(event) => event.target.select()} />
+            <button type="button" className="secondary-action" onClick={copyResults}>{t('copyResults')}</button>
+            <p role="status">{copied && t('resultsCopied')}</p>
+          </div>
+          {!results.length && <p className="card empty-state" role="status">{t('noSchemes')}</p>}
+          {buckets.map(([bucket, label]) => {
+            const group = results.filter((result) => result.bucket === bucket);
+            if (!group.length) return null;
+            return (
+              <section className="match-results-group" data-result={bucket} key={bucket}>
+                <ReviewText as="h3" reviewKey={label} />
+                {group.map((result) => {
+                  const { entry, source, title, values, nextSteps, verification, documents } = result;
+                  const reasons = reasonsFor(entry, result, values);
+                  const expandReasons = single || reasons.length === 1 || reasons.some(({ key }) => values[key] === 'unknown');
+                  const firstReason = expandReasons ? null : reasons[0];
+                  const remainingReasons = firstReason ? reasons.slice(1) : reasons;
+                  const matched = result.checks.find(check => check.status === 'matched');
+                  const scope = schemeScopeKey(entry.slug);
+                  const note = { list: 'verifyOfficialList', local: 'verifyLocally', 'list-and-local': 'verifyListAndLocally' }[entry.verificationKind];
+                  return (
+                    <article className="match-result-card" key={entry.slug}>
+                      <h4>{title}</h4>
+                      {matched && ['matched', 'review'].includes(bucket) && <p className="match-evidence">
+                        <ReviewText as="strong" reviewKey="matchedCheck" />{' · '}
+                        <ReviewText reviewKey={questionReviewKey(entry, matched.key)} source={questionLabel(entry, matched.key, matched.question)} />
+                      </p>}
+                      {scope && <ReviewText as="p" reviewKey={scope} />}
+                      {bucket === 'public' && <ReviewText as="p" reviewKey="publicSchemeAccess" />}
+                      {reasons.length > 0 && (
+                        <details open={expandReasons || undefined}
+                          className="result-reasons">
+                          <summary>{t('resultReasons')}{firstReason && <>
+                            {' · '}<ReviewText reviewKey={firstReason.reason} values={firstReason.substitutions} />{' '}
+                            {firstReason.range && <><ReviewText reviewKey={firstReason.range} values={firstReason.substitutions} />{' '}</>}
+                            <ReviewText reviewKey={questionReviewKey(entry, firstReason.key)} source={firstReason.question} />
+                          </>}</summary>
+                          <ul lang="en" dir="ltr">{remainingReasons.map(({ key, question, reason, range, substitutions }) => (
+                            <li key={key}>
+                              <ReviewText as="strong" reviewKey={reason} values={substitutions} />{' '}
+                              {range && <><ReviewText as="strong" reviewKey={range} values={substitutions} />{' '}</>}
+                              <ReviewText reviewKey={questionReviewKey(entry, key)} source={question} />
+                            </li>
+                          ))}</ul>
+                          {entry.slug === 'sukanya-samriddhi-yojana' && values.familyAccounts === 'yes' && (
+                            <ReviewText as="p" reviewKey="familyException" />
+                          )}
+                        </details>
                       )}
-                    </details>
-                  )}
-                  {note && <ReviewText as="p" reviewKey={note} />}
-                  {verification && <ReviewText as="p" reviewKey={'application.' + entry.slug + '.verification'} source={verification} />}
-                  <ApplicationDirections application={nextSteps} slug={entry.slug} result />
-                  {(bucket === 'matched' || bucket === 'review') && (
-                    documents ? (
-                      <details open={single || undefined} className="result-documents">
-                        <summary>{t('documentChecklist')}</summary>
-                        {documents.scope && <ReviewText as="p" reviewKey={'document.' + entry.slug + '.scope'} source={documents.scope} />}
-                        <ul lang="en" dir="ltr">{documents.items.map((item, index) => (
-                          <li key={item}><ReviewText reviewKey={'document.' + entry.slug + '.' + index} source={item} /></li>
-                        ))}</ul>
-                        <p><a href={documents.sourceUrl} target="_blank" rel="noreferrer">{t('documentSource')}</a></p>
-                      </details>
-                    ) : <ReviewText as="p" reviewKey="documentFallback" />
-                  )}
-                  {source && <p><a href={source} target="_blank" rel="noreferrer">{eligibilityText(lang, 'official')}</a></p>}
-                </article>
-              );
-            })}
-          </section>
-        );
-      })}
-      {!single && (
-        <div className="result-coverage">
-          <ReviewText as="p" reviewKey="matchCoverage" />
-          <p><Link to="/schemes">{t('browse')}</Link></p>
+                      {note && <ReviewText as="p" reviewKey={note} />}
+                      {verification && <ReviewText as="p" reviewKey={'application.' + entry.slug + '.verification'} source={verification} />}
+                      <ApplicationDirections application={nextSteps} slug={entry.slug} result />
+                      {(bucket === 'matched' || bucket === 'review') && (
+                        documents ? (
+                          <details open={single || undefined} className="result-documents">
+                            <summary>{t('documentChecklist')}</summary>
+                            {documents.scope && <ReviewText as="p" reviewKey={'document.' + entry.slug + '.scope'} source={documents.scope} />}
+                            <ul lang="en" dir="ltr">{documents.items.map((item, index) => (
+                              <li key={item}><ReviewText reviewKey={'document.' + entry.slug + '.' + index} source={item} /></li>
+                            ))}</ul>
+                            <p><a href={documents.sourceUrl} target="_blank" rel="noreferrer">{t('documentSource')}</a></p>
+                          </details>
+                        ) : <ReviewText as="p" reviewKey="documentFallback" />
+                      )}
+                      {source && <p><a href={source} target="_blank" rel="noreferrer">{eligibilityText(lang, 'official')}</a></p>}
+                    </article>
+                  );
+                })}
+              </section>
+            );
+          })}
+          {!single && (
+            <div className="result-coverage">
+              <ReviewText as="p" reviewKey="matchCoverage" />
+              <p><Link to="/schemes">{t('browse')}</Link></p>
+            </div>
+          )}
         </div>
-      )}
+
+      </div>
     </section>
   );
 }
