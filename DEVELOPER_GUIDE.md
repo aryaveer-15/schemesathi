@@ -202,6 +202,18 @@ Invoke-RestMethod 'https://schemesathi-qx5e.onrender.com/api/health'
 
 6. To roll back, open **Deploys**, choose the previous successful deploy, click **Rollback**, then **Rollback to this deploy**. Check health and sign-in again. Dashboard rollback disables auto-deploys. After correcting the linked branch, go to **Settings → Auto-Deploy** and restore the previous setting. Rollback reuses a retained build and does not undo MongoDB changes. [Render rollbacks](https://render.com/docs/rollbacks)
 
+## Train the Help chat model
+
+The Help chat runs a small text classifier in the browser. The labelled examples in `client/scripts/chat-intent-examples.json` teach the model which topic a question is about. The catalogue and existing FAQ supply the listings and facts. The model runs only when the existing rules leave a gap or when a broad girls' education request can use a state follow-up. It does not receive questionnaire answers. Chat text stays in memory for the open conversation.
+
+```powershell
+npm.cmd --prefix client run train:chat
+npm.cmd --prefix server test
+npm.cmd --prefix client run build
+```
+
+Commit the regenerated `client/src/chatIntentModel.json` with changes to the training examples. The corpus has 1,000 synthetic English, Hindi and Hinglish prompts across eight intent labels, including a label for questions the model should decline. Some prompts are variants of the same request. Keep the 40 chat regression questions and the 24 intent benchmark questions in `server/test/fixtures/` separate from training. The 86-example model scored 13/24 on that intent benchmark. The 500-example model scored 22/24, with two abstentions on in-scope Hindi questions. The 1,000-example model uses separate text profiles for Latin and Devanagari scripts and scored 23/24, with one abstention on an in-scope Hindi education question.
+
 ## Troubleshooting
 
 | Symptom | First thing to check |

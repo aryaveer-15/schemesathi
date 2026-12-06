@@ -23,6 +23,7 @@ export const criticalKeys = new Set([
   'ageAtLeast', 'ageRange', 'ageRequired', 'authorityReviewReason',
   'disclaimer', 'documentChecklist', 'documentFallback', 'documentSource',
   'eligibilitySource', 'expectedAnswer', 'familyException', 'healthScope', 'helpApplyAnswer',
+  'aiChatIntro', 'aiChatAskState',
   'basicQuestionsProgress', 'extraQuestionsProgress', 'basicMatchesNotice', 'narrowMatches',
   'chooseMatchCategories', 'chooseMatchCategoriesHint', 'reviewMoreQuestions', 'basicMatchesReady',
   'matchPreviewTitle', 'matchPreviewLikely', 'matchPreviewPossible', 'matchPreviewHint', 'matchPreviewAnnouncement',

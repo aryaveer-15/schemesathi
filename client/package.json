@@ -8,6 +8,7 @@
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",
+    "train:chat": "node scripts/train-chat-intents.js",
     "test:e2e": "playwright test"
   },
   "dependencies": {

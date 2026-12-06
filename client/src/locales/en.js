@@ -27,6 +27,8 @@ export default {
   browse: "Browse schemes",
   business: "Is the loan for an income-generating microenterprise, including allied activities such as dairy or poultry?",
   chatIntro: "Choose a topic or type a scheme name. Chat messages stay in this browser tab.",
+  aiChatIntro: "AI helps understand what you’re looking for. Listings and links come from the scheme catalogue.",
+  aiChatAskState: "Which state are you looking in? Choose All India for nationwide listings.",
   chatQuestion: "Your question",
   chatSend: "Send",
   childAccount: "Does she already have a Sukanya Samriddhi account?",

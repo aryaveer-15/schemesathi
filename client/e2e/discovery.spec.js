@@ -135,3 +135,33 @@ test('chat distinguishes related schemes and never gives personal eligibility or
     }
   }
 });
+
+test('AI help understands a new Hinglish query and scopes the follow-up without sending chat text', async ({ page }) => {
+  await page.route('**/api/schemes', (route) => route.fulfill({ json: catalog }));
+  const requests = [];
+  page.on('request', (request) => {
+    if (new URL(request.url()).pathname.startsWith('/api/')) requests.push(request);
+  });
+  const ready = page.waitForResponse('**/api/schemes');
+  await page.goto('/scheme-chat');
+  await ready;
+  const baseline = requests.length;
+  const phrase = 'beti ka school kharcha kaise sambhalein';
+  const composer = page.getByRole('textbox', { name: 'Your question' });
+  const send = page.getByRole('button', { name: 'Send', exact: true });
+  await composer.fill(phrase);
+  await send.click();
+  await expect(page.getByRole('button', { name: 'Tamil Nadu', exact: true })).toBeVisible();
+  await expect(page.getByRole('status')).toContainText('Which state');
+  await composer.fill('Tamil Nadu');
+  await send.click();
+  const answer = page.locator('.chat-message-answer').last();
+  await expect(answer.getByRole('heading', { name: 'Pudhumai Penn' })).toBeVisible();
+  await expect(answer.getByRole('heading', { name: 'Kanyashree Prakalpa' })).toHaveCount(0);
+  await expect(answer.locator('a[href="/schemes/tn-pudhumai-penn"]')).toBeVisible();
+  await expect(answer.locator('a[href="https://dte.tn.gov.in/pudhumai-penn-schemes"]')).toBeVisible();
+  expect(requests).toHaveLength(baseline);
+  expect(await page.evaluate(() => JSON.stringify([localStorage, sessionStorage, location.href, document.cookie]))).not.toContain(phrase);
+  await page.reload();
+  await expect(page.locator('.chat-turn')).toHaveCount(0);
+});

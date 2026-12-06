@@ -2,7 +2,8 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { api } from '../api';
 import { schemeQuestions } from '../eligibilityContent';
-import { helpReply, helpTopics, unknownAnswer } from '../helpTopics';
+import { assistedReply } from '../assistedHelp';
+import { helpTopics, unknownAnswer } from '../helpTopics';
 import { approvedText } from '../locales/reviewedText';
 import { getText } from '../locales';
 import { localizedScheme, schemePath, stateLabel } from '../schemeText';
@@ -32,11 +33,13 @@ function ChatPanel({ initialTopic }) {
   const [announcedReply, setAnnouncedReply] = useState(null);
   const announcementKey = helpTopics[announcedReply?.topic]?.text;
   const announcementLang = announcedReply?.schemes || announcedReply?.topic === 'fallback'
+    || (announcedReply?.askRegion && !approvedText(lang, 'aiChatAskState', getText('en', 'aiChatAskState')))
     || (announcementKey === 'helpApplyAnswer' && !approvedText(lang, announcementKey, getText('en', announcementKey))) ? 'en' : lang;
   const announcement = announcedReply?.schemes
     ? [announcedReply.unsure ? unknownAnswer : '', ...announcedReply.schemes
       .map((scheme) => localizedScheme(scheme, 'title', 'en'))].filter(Boolean).join(' ')
-    : announcementKey ? getText(announcementLang, announcementKey) : announcedReply ? unknownAnswer : '';
+    : announcedReply?.askRegion ? getText(lang, 'aiChatAskState')
+      : announcementKey ? getText(announcementLang, announcementKey) : announcedReply ? unknownAnswer : '';
 
   useEffect(() => {
     let active = true;
@@ -58,15 +61,21 @@ function ChatPanel({ initialTopic }) {
     event.preventDefault();
     const message = question.trim();
     if (message) {
-      addReply(message, helpReply(message, t, search));
+      respond(message);
       composer.current?.focus();
     }
+  }
+
+  function respond(message) {
+    const pending = messages.at(-1)?.reply.candidates;
+    addReply(message, assistedReply(message, t, search, catalog, pending));
   }
 
   return (
     <main className="page">
       <h1>{t('schemeChat')}</h1>
       <p>{t('chatIntro')}</p>
+      <ReviewText as="p" reviewKey="aiChatIntro" />
       <div className="sr-only" role="status" lang={announcementLang}>
         {announcement}
       </div>
@@ -88,6 +97,20 @@ function ChatPanel({ initialTopic }) {
                   })}>{t('browse')}</Link></p>}
                   <TranslationNotice />
                   <ReviewText as="p" reviewKey="disclaimer" />
+                </>
+              ) : reply.askRegion ? (
+                <>
+                  <ReviewText as="p" reviewKey="aiChatAskState" />
+                  {index === messages.length - 1 && (
+                    <div className="chat-topics">
+                      {[...reply.askRegion, 'All India'].map((state) => (
+                        <button key={state} type="button" className="secondary-action" onClick={() => {
+                          respond(stateLabel(state, t));
+                          composer.current?.focus();
+                        }}>{stateLabel(state, t)}</button>
+                      ))}
+                    </div>
+                  )}
                 </>
               ) : <TopicReply topic={reply.topic} />}
             </article>
