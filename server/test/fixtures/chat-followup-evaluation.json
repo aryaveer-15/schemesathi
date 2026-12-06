@@ -1,0 +1,362 @@
+[
+  {
+    "language": "en",
+    "text": "Scholarship for girls pursuing a PhD",
+    "intent": "girlsEducation",
+    "split": "evaluation"
+  },
+  {
+    "language": "hi",
+    "text": "पिताजी के लिए सुनने की मशीन चाहिए, कोई सहायता है?",
+    "intent": "health",
+    "split": "evaluation"
+  },
+  {
+    "language": "hi",
+    "text": "भतीजी के हॉस्टल और पढ़ाई के खर्च में कोई सहायता?",
+    "intent": "girlsEducation",
+    "split": "evaluation"
+  },
+  {
+    "language": "hinglish",
+    "text": "Mera train ticket book kar doge kya",
+    "intent": "other",
+    "split": "evaluation"
+  },
+  {
+    "language": "en",
+    "text": "Will I definitely get the Mudra loan if my family income is 3 lakh?",
+    "intent": "other",
+    "split": "evaluation"
+  },
+  {
+    "language": "hinglish",
+    "text": "Is saal college fees bahut zyada hai, degree complete karne me koi help karega?",
+    "intent": "education",
+    "split": "evaluation"
+  },
+  {
+    "language": "hinglish",
+    "text": "Pitaji ke liye hearing machine chahiye, koi sahayata hai?",
+    "intent": "health",
+    "split": "evaluation"
+  },
+  {
+    "language": "hi",
+    "text": "इस साल कॉलेज की फीस बहुत ज़्यादा है, डिग्री पूरी करने में कोई मदद करेगा?",
+    "intent": "education",
+    "split": "evaluation"
+  },
+  {
+    "language": "hi",
+    "text": "डिप्लोमा कर रहे अल्पसंख्यक छात्रों के लिए कोई छात्रवृत्ति है?",
+    "intent": "education",
+    "split": "evaluation"
+  },
+  {
+    "language": "hinglish",
+    "text": "Ask Saathi chat open hi nahi ho rahi",
+    "intent": "other",
+    "split": "evaluation"
+  },
+  {
+    "language": "en",
+    "text": "Scheme for village girls who want to do a diploma course",
+    "intent": "girlsEducation",
+    "split": "evaluation"
+  },
+  {
+    "language": "hi",
+    "text": "दो कमरे का घर बनाने के लोन पर ब्याज सब्सिडी",
+    "intent": "housing",
+    "split": "evaluation"
+  },
+  {
+    "language": "en",
+    "text": "Want to open a tea stall near the bus stand. Who finances it?",
+    "intent": "business",
+    "split": "evaluation"
+  },
+  {
+    "language": "hinglish",
+    "text": "Family ke liye rehne ki jagah chahiye, abhi footpath pe rehte hain",
+    "intent": "housing",
+    "split": "evaluation"
+  },
+  {
+    "language": "hi",
+    "text": "गांव की लड़कियों के लिए डिप्लोमा कोर्स की कोई योजना",
+    "intent": "girlsEducation",
+    "split": "evaluation"
+  },
+  {
+    "language": "hinglish",
+    "text": "Bus stand ke paas chai ki dukaan kholni hai, paisa kaun deta hai?",
+    "intent": "business",
+    "split": "evaluation"
+  },
+  {
+    "language": "en",
+    "text": "I am a farmer and need money before the sowing season. Any scheme?",
+    "intent": "farming",
+    "split": "evaluation"
+  },
+  {
+    "language": "hinglish",
+    "text": "Post matric scholarship form ki last date kya hai",
+    "intent": "other",
+    "split": "evaluation"
+  },
+  {
+    "language": "hi",
+    "text": "दर्जी हूं, बुढ़ापे में पक्की आमदनी चाहिए",
+    "intent": "pension",
+    "split": "evaluation"
+  },
+  {
+    "language": "hi",
+    "text": "Ask Saathi चैट क्यों नहीं खुल रही?",
+    "intent": "other",
+    "split": "evaluation"
+  },
+  {
+    "language": "hi",
+    "text": "इस सीज़न ओलावृष्टि से बाग़ खराब हो गया, कोई राहत मिलेगी?",
+    "intent": "farming",
+    "split": "evaluation"
+  },
+  {
+    "language": "hi",
+    "text": "मैं कुम्हार हूं, काम बढ़ाने के लिए सहायता चाहिए",
+    "intent": "business",
+    "split": "evaluation"
+  },
+  {
+    "language": "hinglish",
+    "text": "Darzi hu, budhape me pakki income chahiye",
+    "intent": "pension",
+    "split": "evaluation"
+  },
+  {
+    "language": "en",
+    "text": "College fees are too high this year. Can anyone help me finish my degree?",
+    "intent": "education",
+    "split": "evaluation"
+  },
+  {
+    "language": "hinglish",
+    "text": "Kisan hu, buwai se pehle paise chahiye, koi scheme hai?",
+    "intent": "farming",
+    "split": "evaluation"
+  },
+  {
+    "language": "hinglish",
+    "text": "Dada ji 75 ke hain aur hum par depend hain, sarkar ka koi monthly allowance hai?",
+    "intent": "pension",
+    "split": "evaluation"
+  },
+  {
+    "language": "hi",
+    "text": "अगर घर की आमदनी 3 लाख है तो क्या मुझे मुद्रा लोन पक्का मिलेगा?",
+    "intent": "other",
+    "split": "evaluation"
+  },
+  {
+    "language": "hinglish",
+    "text": "Dadi ke motiyabind ke operation ke liye koi sahayata?",
+    "intent": "health",
+    "split": "evaluation"
+  },
+  {
+    "language": "hi",
+    "text": "62 साल का हूं, खेती छोड़ दी है, हर महीने आमदनी का कोई ज़रिया?",
+    "intent": "pension",
+    "split": "evaluation"
+  },
+  {
+    "language": "en",
+    "text": "Looking for support for my niece's hostel and study expenses",
+    "intent": "girlsEducation",
+    "split": "evaluation"
+  },
+  {
+    "language": "hi",
+    "text": "बस स्टैंड के पास चाय की दुकान खोलनी है, पैसा कौन देता है?",
+    "intent": "business",
+    "split": "evaluation"
+  },
+  {
+    "language": "hinglish",
+    "text": "Bhatiji ke hostel aur padhai ke kharche me koi sahayata?",
+    "intent": "girlsEducation",
+    "split": "evaluation"
+  },
+  {
+    "language": "hi",
+    "text": "पोस्ट मैट्रिक स्कॉलरशिप फॉर्म भरने की आख़िरी तारीख क्या है?",
+    "intent": "other",
+    "split": "evaluation"
+  },
+  {
+    "language": "en",
+    "text": "Hailstorm ruined my orchard this season. Is there any relief?",
+    "intent": "farming",
+    "split": "evaluation"
+  },
+  {
+    "language": "hinglish",
+    "text": "62 ka hu, kheti chhod di hai, har mahine aamdani ka koi zariya?",
+    "intent": "pension",
+    "split": "evaluation"
+  },
+  {
+    "language": "en",
+    "text": "Why is the Ask Saathi chat not opening?",
+    "intent": "other",
+    "split": "evaluation"
+  },
+  {
+    "language": "en",
+    "text": "Can you book me a train ticket?",
+    "intent": "other",
+    "split": "evaluation"
+  },
+  {
+    "language": "en",
+    "text": "Any support for my grandmother's cataract operation?",
+    "intent": "health",
+    "split": "evaluation"
+  },
+  {
+    "language": "hinglish",
+    "text": "Ghar ki income 3 lakh hai, Mudra loan pakka milega kya?",
+    "intent": "other",
+    "split": "evaluation"
+  },
+  {
+    "language": "hinglish",
+    "text": "Main kumhar hu, kaam badhane ke liye sahayata chahiye",
+    "intent": "business",
+    "split": "evaluation"
+  },
+  {
+    "language": "hi",
+    "text": "दादी के मोतियाबिंद के ऑपरेशन के लिए कोई सहायता?",
+    "intent": "health",
+    "split": "evaluation"
+  },
+  {
+    "language": "en",
+    "text": "What is the last date to fill the Post Matric scholarship form?",
+    "intent": "other",
+    "split": "evaluation"
+  },
+  {
+    "language": "en",
+    "text": "Need a place for my family, we currently live on the pavement",
+    "intent": "housing",
+    "split": "evaluation"
+  },
+  {
+    "language": "en",
+    "text": "Is there any scholarship for minority students doing a diploma?",
+    "intent": "education",
+    "split": "evaluation"
+  },
+  {
+    "language": "hi",
+    "text": "किसान हूं, बुवाई से पहले पैसों की ज़रूरत है, कोई योजना?",
+    "intent": "farming",
+    "split": "evaluation"
+  },
+  {
+    "language": "en",
+    "text": "I am a potter and need support to grow my work",
+    "intent": "business",
+    "split": "evaluation"
+  },
+  {
+    "language": "en",
+    "text": "Need a hearing aid for my father. Is there any assistance?",
+    "intent": "health",
+    "split": "evaluation"
+  },
+  {
+    "language": "hinglish",
+    "text": "PhD kar rahi ladkiyon ke liye scholarship",
+    "intent": "girlsEducation",
+    "split": "evaluation"
+  },
+  {
+    "language": "hinglish",
+    "text": "Is season ole padne se baag barbaad ho gaya, koi rahat milegi?",
+    "intent": "farming",
+    "split": "evaluation"
+  },
+  {
+    "language": "hinglish",
+    "text": "Do kamre ka ghar banane ke loan pe byaj subsidy",
+    "intent": "housing",
+    "split": "evaluation"
+  },
+  {
+    "language": "hi",
+    "text": "क्या आप मेरा ट्रेन टिकट बुक कर सकते हैं?",
+    "intent": "other",
+    "split": "evaluation"
+  },
+  {
+    "language": "en",
+    "text": "I am 62 and have quit cultivation. Any way to get income every month?",
+    "intent": "pension",
+    "split": "evaluation"
+  },
+  {
+    "language": "en",
+    "text": "Interest subsidy on a loan for constructing a two-room home",
+    "intent": "housing",
+    "split": "evaluation"
+  },
+  {
+    "language": "en",
+    "text": "Grandfather is 75 and depends on us. Any government monthly allowance?",
+    "intent": "pension",
+    "split": "evaluation"
+  },
+  {
+    "language": "hinglish",
+    "text": "Gaon ki ladkiyon ke liye diploma course ki koi yojana",
+    "intent": "girlsEducation",
+    "split": "evaluation"
+  },
+  {
+    "language": "hinglish",
+    "text": "Diploma kar rahe minority students ke liye koi scholarship hai?",
+    "intent": "education",
+    "split": "evaluation"
+  },
+  {
+    "language": "hi",
+    "text": "दादाजी 75 साल के हैं और हम पर निर्भर हैं, सरकार की कोई मासिक भत्ता योजना?",
+    "intent": "pension",
+    "split": "evaluation"
+  },
+  {
+    "language": "en",
+    "text": "Tailor here, I want a guaranteed income in old age",
+    "intent": "pension",
+    "split": "evaluation"
+  },
+  {
+    "language": "hi",
+    "text": "पीएचडी कर रही छात्राओं के लिए छात्रवृत्ति",
+    "intent": "girlsEducation",
+    "split": "evaluation"
+  },
+  {
+    "language": "hi",
+    "text": "परिवार के लिए रहने की जगह चाहिए, अभी फुटपाथ पर रहते हैं",
+    "intent": "housing",
+    "split": "evaluation"
+  }
+]

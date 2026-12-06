@@ -1,0 +1,1082 @@
+[
+  {
+    "batch": 3,
+    "language": "hinglish",
+    "intent": "pension",
+    "text": "Retire hone ke baad driver ko kya milega"
+  },
+  {
+    "batch": 3,
+    "language": "hinglish",
+    "intent": "business",
+    "text": "Cloth printing ka chhota unit lagana hai"
+  },
+  {
+    "batch": 3,
+    "language": "hi",
+    "intent": "pension",
+    "text": "बढ़ई हूं, 55 के करीब हूं, पेंशन योजना चाहिए"
+  },
+  {
+    "batch": 3,
+    "language": "en",
+    "intent": "business",
+    "text": "Loan to start a small gym"
+  },
+  {
+    "batch": 3,
+    "language": "hinglish",
+    "intent": "girlsEducation",
+    "text": "Beti ki class 12 ki board fees nahi bhar sakte"
+  },
+  {
+    "batch": 3,
+    "language": "hi",
+    "intent": "other",
+    "text": "क्या इस साइट से पासपोर्ट बन सकता है?"
+  },
+  {
+    "batch": 3,
+    "language": "en",
+    "intent": "other",
+    "text": "Why does the site ask me to log in?"
+  },
+  {
+    "batch": 3,
+    "language": "hi",
+    "intent": "girlsEducation",
+    "text": "बेटी के लिए स्कूल की किताबें और बैग"
+  },
+  {
+    "batch": 3,
+    "language": "en",
+    "intent": "business",
+    "text": "Funding for my honey production unit"
+  },
+  {
+    "batch": 3,
+    "language": "hinglish",
+    "intent": "other",
+    "text": "Meri chat history delete ho gayi kya"
+  },
+  {
+    "batch": 3,
+    "language": "en",
+    "intent": "education",
+    "text": "Funding for a semester abroad as an exchange student"
+  },
+  {
+    "batch": 3,
+    "language": "hinglish",
+    "intent": "housing",
+    "text": "Mera makaan bhoo-sakhalan me dhans gaya"
+  },
+  {
+    "batch": 3,
+    "language": "en",
+    "intent": "girlsEducation",
+    "text": "School books and a bag for my daughter"
+  },
+  {
+    "batch": 3,
+    "language": "hinglish",
+    "intent": "other",
+    "text": "Last date nikal gayi to kya karu"
+  },
+  {
+    "batch": 3,
+    "language": "hi",
+    "intent": "farming",
+    "text": "किसानों को ट्यूबवेल की बिजली सस्ती दर पर"
+  },
+  {
+    "batch": 3,
+    "language": "hi",
+    "intent": "housing",
+    "text": "रिश्तेदार के घर में रह रहे छह सदस्यों के परिवार के लिए अपना घर"
+  },
+  {
+    "batch": 3,
+    "language": "hi",
+    "intent": "farming",
+    "text": "चक्रवात से केले के पौधे टूट गए, कोई मुआवज़ा?"
+  },
+  {
+    "batch": 3,
+    "language": "hi",
+    "intent": "housing",
+    "text": "पुराना मकान असुरक्षित घोषित होने के बाद नया बनवाने में मदद"
+  },
+  {
+    "batch": 3,
+    "language": "en",
+    "intent": "housing",
+    "text": "Help building a new house after the old one was declared unsafe"
+  },
+  {
+    "batch": 3,
+    "language": "en",
+    "intent": "education",
+    "text": "Funding to study Sanskrit at a university"
+  },
+  {
+    "batch": 3,
+    "language": "hinglish",
+    "intent": "education",
+    "text": "Research ke liye JRF jaisa funding"
+  },
+  {
+    "batch": 3,
+    "language": "en",
+    "intent": "farming",
+    "text": "A cyclone broke my banana plants. Any compensation?"
+  },
+  {
+    "batch": 3,
+    "language": "hi",
+    "intent": "other",
+    "text": "साइट मुझसे लॉगिन क्यों मांग रही है?"
+  },
+  {
+    "batch": 3,
+    "language": "hi",
+    "intent": "business",
+    "text": "शहद उत्पादन इकाई के लिए फंडिंग"
+  },
+  {
+    "batch": 3,
+    "language": "hinglish",
+    "intent": "education",
+    "text": "College me entrance ke bina admission wali scholarship"
+  },
+  {
+    "batch": 3,
+    "language": "hinglish",
+    "intent": "health",
+    "text": "Bachche ko jaanch ke liye MRI karana hai, paise nahi"
+  },
+  {
+    "batch": 3,
+    "language": "hi",
+    "intent": "girlsEducation",
+    "text": "बेटी को स्पोर्ट्स अकादमी में भेजने के लिए सहायता"
+  },
+  {
+    "batch": 3,
+    "language": "hi",
+    "intent": "health",
+    "text": "बच्चों के लिए मुफ्त दांतों का इलाज"
+  },
+  {
+    "batch": 3,
+    "language": "en",
+    "intent": "pension",
+    "text": "Help for my father, a retired labourer with no savings"
+  },
+  {
+    "batch": 3,
+    "language": "hinglish",
+    "intent": "girlsEducation",
+    "text": "Girls ko MBA ke liye scholarship"
+  },
+  {
+    "batch": 3,
+    "language": "hinglish",
+    "intent": "business",
+    "text": "Ek chhota tiffin center kholna hai"
+  },
+  {
+    "batch": 3,
+    "language": "hi",
+    "intent": "girlsEducation",
+    "text": "अल्पसंख्यक समुदाय की लड़की स्नातक पूरा करना चाहती है, कोई सहायता?"
+  },
+  {
+    "batch": 3,
+    "language": "en",
+    "intent": "other",
+    "text": "How can I check whether my PM-KISAN payment has arrived?"
+  },
+  {
+    "batch": 3,
+    "language": "hinglish",
+    "intent": "other",
+    "text": "ola uber se paise kaise kamau"
+  },
+  {
+    "batch": 3,
+    "language": "hinglish",
+    "intent": "farming",
+    "text": "Pump ka bijli bill bahut aata hai, kuch relief?"
+  },
+  {
+    "batch": 3,
+    "language": "hi",
+    "intent": "health",
+    "text": "मौसी की कीमोथेरेपी के खर्च में मदद"
+  },
+  {
+    "batch": 3,
+    "language": "en",
+    "intent": "health",
+    "text": "Free dental care for children"
+  },
+  {
+    "batch": 3,
+    "language": "hi",
+    "intent": "pension",
+    "text": "दादी 80 साल की हैं और उनके पास गुज़ारे का कोई साधन नहीं"
+  },
+  {
+    "batch": 3,
+    "language": "hi",
+    "intent": "other",
+    "text": "पीएम किसान का पैसा आया या नहीं कैसे देखूं?"
+  },
+  {
+    "batch": 3,
+    "language": "hinglish",
+    "intent": "pension",
+    "text": "Budhe aur akele aadmi ke liye mahine ki madad"
+  },
+  {
+    "batch": 3,
+    "language": "hi",
+    "intent": "education",
+    "text": "एक सेमेस्टर विदेश में पढ़ने के लिए आर्थिक सहायता"
+  },
+  {
+    "batch": 3,
+    "language": "en",
+    "intent": "farming",
+    "text": "Electricity for tubewells at a subsidised rate for farmers"
+  },
+  {
+    "batch": 3,
+    "language": "en",
+    "intent": "girlsEducation",
+    "text": "Support for my daughter to join a sports academy"
+  },
+  {
+    "batch": 3,
+    "language": "hi",
+    "intent": "business",
+    "text": "छोटा जिम शुरू करने के लिए लोन"
+  },
+  {
+    "batch": 3,
+    "language": "hi",
+    "intent": "pension",
+    "text": "पिता रिटायर मज़दूर हैं और कोई बचत नहीं, सहायता?"
+  },
+  {
+    "batch": 3,
+    "language": "hi",
+    "intent": "other",
+    "text": "इस महीने किन छात्रवृत्तियों की आख़िरी तारीख है?"
+  },
+  {
+    "batch": 3,
+    "language": "en",
+    "intent": "other",
+    "text": "Which scholarships close this month?"
+  },
+  {
+    "batch": 3,
+    "language": "hinglish",
+    "intent": "other",
+    "text": "Kya mujhe Ujjwala milega, mera ghar pakka hai?"
+  },
+  {
+    "batch": 3,
+    "language": "en",
+    "intent": "other",
+    "text": "Can I get a passport through this site?"
+  },
+  {
+    "batch": 3,
+    "language": "en",
+    "intent": "pension",
+    "text": "I'm a carpenter nearing 55 and want a pension plan"
+  },
+  {
+    "batch": 3,
+    "language": "en",
+    "intent": "health",
+    "text": "Help paying for my aunt's chemotherapy"
+  },
+  {
+    "batch": 3,
+    "language": "hinglish",
+    "intent": "girlsEducation",
+    "text": "Ladkiyon ke liye science olympiad ka kharcha"
+  },
+  {
+    "batch": 3,
+    "language": "en",
+    "intent": "housing",
+    "text": "A home for a family of six staying in a relative's house"
+  },
+  {
+    "batch": 3,
+    "language": "en",
+    "intent": "pension",
+    "text": "Grandmother is 80 and has nothing to live on"
+  },
+  {
+    "batch": 3,
+    "language": "hi",
+    "intent": "education",
+    "text": "विश्वविद्यालय में संस्कृत पढ़ने के लिए आर्थिक सहायता"
+  },
+  {
+    "batch": 3,
+    "language": "en",
+    "intent": "girlsEducation",
+    "text": "A girl from a minority community wants to finish graduation. Any aid?"
+  },
+  {
+    "batch": 3,
+    "language": "hinglish",
+    "intent": "housing",
+    "text": "Naya ghar banane ka plan hai, sarkar kitna deti hai"
+  },
+  {
+    "batch": 3,
+    "language": "hinglish",
+    "intent": "farming",
+    "text": "Keede se makke ki fasal barbaad ho gayi"
+  },
+  {
+    "batch": 3,
+    "language": "hinglish",
+    "intent": "pension",
+    "text": "Mere dada-dadi ko koi mahina milta hai?"
+  },
+  {
+    "batch": 3,
+    "language": "hinglish",
+    "intent": "health",
+    "text": "Mere pati ko kidney stone ka operation hai"
+  },
+  {
+    "batch": 4,
+    "language": "hinglish",
+    "intent": "education",
+    "text": "Diploma ke bina direct engineering me entry ke liye scholarship"
+  },
+  {
+    "batch": 4,
+    "language": "en",
+    "intent": "other",
+    "text": "Can you translate this letter for me?"
+  },
+  {
+    "batch": 4,
+    "language": "hinglish",
+    "intent": "housing",
+    "text": "Hamara ghar tod diya jayega, kahin aur ghar mil sakta hai?"
+  },
+  {
+    "batch": 4,
+    "language": "en",
+    "intent": "health",
+    "text": "Help paying for a pacemaker"
+  },
+  {
+    "batch": 4,
+    "language": "hinglish",
+    "intent": "pension",
+    "text": "Buddhi saas ko mahina kaise mile"
+  },
+  {
+    "batch": 4,
+    "language": "hi",
+    "intent": "girlsEducation",
+    "text": "बेटी का स्कूल 10 किलोमीटर दूर है, पढ़ाई छूट सकती है, कोई मदद?"
+  },
+  {
+    "batch": 4,
+    "language": "en",
+    "intent": "pension",
+    "text": "Monthly stipend for a 65-year-old widow"
+  },
+  {
+    "batch": 4,
+    "language": "hinglish",
+    "intent": "farming",
+    "text": "Naya tractor loan pe lena hai"
+  },
+  {
+    "batch": 4,
+    "language": "en",
+    "intent": "girlsEducation",
+    "text": "My niece lost her mother and may have to stop school"
+  },
+  {
+    "batch": 4,
+    "language": "en",
+    "intent": "business",
+    "text": "Funding for a small stationery shop near a school"
+  },
+  {
+    "batch": 4,
+    "language": "hi",
+    "intent": "girlsEducation",
+    "text": "भतीजी की मां गुज़र गईं और उसकी स्कूल की पढ़ाई छूट सकती है"
+  },
+  {
+    "batch": 4,
+    "language": "en",
+    "intent": "other",
+    "text": "Is my chat with Saathi private?"
+  },
+  {
+    "batch": 4,
+    "language": "hi",
+    "intent": "housing",
+    "text": "कम तनख्वाह वाला शिक्षक प्लॉट लेकर घर कैसे बनाए?"
+  },
+  {
+    "batch": 4,
+    "language": "hinglish",
+    "intent": "education",
+    "text": "Bachchon ko school bhejne ke liye paise ki dikkat hai"
+  },
+  {
+    "batch": 4,
+    "language": "hi",
+    "intent": "other",
+    "text": "स्वामी विवेकानंद छात्रवृत्ति की आख़िरी तारीख क्या है?"
+  },
+  {
+    "batch": 4,
+    "language": "hinglish",
+    "intent": "girlsEducation",
+    "text": "Nursing course ladkiyon ke liye sasta kaise ho"
+  },
+  {
+    "batch": 4,
+    "language": "en",
+    "intent": "other",
+    "text": "What is the last date for the Swami Vivekananda scholarship?"
+  },
+  {
+    "batch": 4,
+    "language": "en",
+    "intent": "farming",
+    "text": "Salt water flooded my field after the cyclone. Any help?"
+  },
+  {
+    "batch": 4,
+    "language": "hinglish",
+    "intent": "girlsEducation",
+    "text": "Beti IAS banna chahti hai, coaching ka paisa kahan se aaye"
+  },
+  {
+    "batch": 4,
+    "language": "hi",
+    "intent": "business",
+    "text": "स्कूल के पास छोटी स्टेशनरी की दुकान के लिए फंडिंग"
+  },
+  {
+    "batch": 4,
+    "language": "hi",
+    "intent": "farming",
+    "text": "चक्रवात के बाद खेत में खारा पानी भर गया है, कोई मदद?"
+  },
+  {
+    "batch": 4,
+    "language": "en",
+    "intent": "girlsEducation",
+    "text": "My daughter's school is 10 km away and she may have to drop out. Any help?"
+  },
+  {
+    "batch": 4,
+    "language": "hi",
+    "intent": "health",
+    "text": "बेटे को स्पीच थेरेपी की ज़रूरत है"
+  },
+  {
+    "batch": 4,
+    "language": "hinglish",
+    "intent": "other",
+    "text": "Kya mujhe PM Awas milega, mere paas bike hai"
+  },
+  {
+    "batch": 4,
+    "language": "hi",
+    "intent": "other",
+    "text": "क्या साथी के साथ मेरी चैट निजी है?"
+  },
+  {
+    "batch": 4,
+    "language": "hinglish",
+    "intent": "farming",
+    "text": "Baadh me kheti beh gayi, kya madad"
+  },
+  {
+    "batch": 4,
+    "language": "hinglish",
+    "intent": "business",
+    "text": "Dukan ke liye jagah aur loan"
+  },
+  {
+    "batch": 4,
+    "language": "hinglish",
+    "intent": "other",
+    "text": "Scholarship ka status kaise check karu"
+  },
+  {
+    "batch": 4,
+    "language": "en",
+    "intent": "housing",
+    "text": "We were evicted from the slum and now sleep at the station. We need a home"
+  },
+  {
+    "batch": 4,
+    "language": "hinglish",
+    "intent": "pension",
+    "text": "Kaam chhoot gaya to kya karenge, 55 ka hu"
+  },
+  {
+    "batch": 4,
+    "language": "hinglish",
+    "intent": "housing",
+    "text": "Do kamre ka ghar banwana hai kam kharche me"
+  },
+  {
+    "batch": 4,
+    "language": "hinglish",
+    "intent": "pension",
+    "text": "Mere paas kuch nahi hai, budhape me bachche nahi dekhte"
+  },
+  {
+    "batch": 4,
+    "language": "hi",
+    "intent": "pension",
+    "text": "65 साल की विधवा के लिए मासिक वजीफा"
+  },
+  {
+    "batch": 4,
+    "language": "hi",
+    "intent": "girlsEducation",
+    "text": "लड़की वानिकी में डिग्री करना चाहती है, कोई आर्थिक सहायता?"
+  },
+  {
+    "batch": 4,
+    "language": "hi",
+    "intent": "education",
+    "text": "इस साल जुड़वां बच्चों की स्कूल फीस में मदद"
+  },
+  {
+    "batch": 4,
+    "language": "hi",
+    "intent": "pension",
+    "text": "मैं पहले ईंट भट्ठे पर काम करता था, अब बहुत बूढ़ा हो गया हूं, आमदनी का साधन?"
+  },
+  {
+    "batch": 4,
+    "language": "hinglish",
+    "intent": "other",
+    "text": "Mera data safe hai ya nahi"
+  },
+  {
+    "batch": 4,
+    "language": "hi",
+    "intent": "pension",
+    "text": "स्कूल की रसोई में काम करने वाले रसोइयों के लिए रिटायरमेंट की रकम"
+  },
+  {
+    "batch": 4,
+    "language": "hi",
+    "intent": "farming",
+    "text": "ड्रैगन फ्रूट की खेती के लिए सहायता"
+  },
+  {
+    "batch": 4,
+    "language": "en",
+    "intent": "farming",
+    "text": "Support for growing dragon fruit"
+  },
+  {
+    "batch": 4,
+    "language": "en",
+    "intent": "health",
+    "text": "My son needs speech therapy"
+  },
+  {
+    "batch": 4,
+    "language": "en",
+    "intent": "girlsEducation",
+    "text": "A girl wants to do a forestry degree. Any funding?"
+  },
+  {
+    "batch": 4,
+    "language": "hi",
+    "intent": "housing",
+    "text": "झुग्गी से निकाल दिए गए, अब स्टेशन पर सोते हैं, घर चाहिए"
+  },
+  {
+    "batch": 4,
+    "language": "hinglish",
+    "intent": "health",
+    "text": "Ghutne ka dard hai, sasta ilaj chahiye"
+  },
+  {
+    "batch": 4,
+    "language": "hi",
+    "intent": "other",
+    "text": "क्या आप यह पत्र मेरे लिए अनुवाद कर सकते हैं?"
+  },
+  {
+    "batch": 4,
+    "language": "en",
+    "intent": "pension",
+    "text": "Retirement money for cooks in school kitchens"
+  },
+  {
+    "batch": 4,
+    "language": "en",
+    "intent": "pension",
+    "text": "I used to work at a brick kiln and am too old now. Any source of income?"
+  },
+  {
+    "batch": 4,
+    "language": "en",
+    "intent": "education",
+    "text": "Funding for a vocational welding course"
+  },
+  {
+    "batch": 4,
+    "language": "hi",
+    "intent": "education",
+    "text": "वेल्डिंग का व्यावसायिक कोर्स करने के लिए आर्थिक सहायता"
+  },
+  {
+    "batch": 4,
+    "language": "hinglish",
+    "intent": "business",
+    "text": "Samosa ki dukan ka plan hai"
+  },
+  {
+    "batch": 4,
+    "language": "en",
+    "intent": "other",
+    "text": "Will I get the Ayushman card if I own a car?"
+  },
+  {
+    "batch": 4,
+    "language": "hinglish",
+    "intent": "girlsEducation",
+    "text": "Ladkiyon ki masters ki fees ke liye kuch hai?"
+  },
+  {
+    "batch": 4,
+    "language": "en",
+    "intent": "housing",
+    "text": "How can a low-paid teacher buy a plot and build a house?"
+  },
+  {
+    "batch": 4,
+    "language": "hinglish",
+    "intent": "health",
+    "text": "Bachche ke operation ke liye paise jama nahi"
+  },
+  {
+    "batch": 4,
+    "language": "hi",
+    "intent": "other",
+    "text": "अगर मेरे पास कार है तो क्या मुझे आयुष्मान कार्ड मिलेगा?"
+  },
+  {
+    "batch": 4,
+    "language": "en",
+    "intent": "business",
+    "text": "I want to start a cloud kitchen with government support"
+  },
+  {
+    "batch": 4,
+    "language": "hinglish",
+    "intent": "other",
+    "text": "Photo me edit kar do"
+  },
+  {
+    "batch": 4,
+    "language": "hi",
+    "intent": "business",
+    "text": "सरकारी मदद से क्लाउड किचन शुरू करना है"
+  },
+  {
+    "batch": 4,
+    "language": "en",
+    "intent": "education",
+    "text": "Help with my twins' school fees this year"
+  },
+  {
+    "batch": 4,
+    "language": "hi",
+    "intent": "health",
+    "text": "पेसमेकर लगवाने के खर्च में मदद"
+  },
+  {
+    "batch": 5,
+    "language": "hi",
+    "intent": "other",
+    "text": "क्या साथी मेरी आवाज़ सेव करता है?"
+  },
+  {
+    "batch": 5,
+    "language": "en",
+    "intent": "farming",
+    "text": "Support for rebuilding my farm pond after the floods"
+  },
+  {
+    "batch": 5,
+    "language": "hinglish",
+    "intent": "other",
+    "text": "Kya ye scheme sach me sarkari hai?"
+  },
+  {
+    "batch": 5,
+    "language": "hi",
+    "intent": "pension",
+    "text": "मेरे इलाके में बिना संतान वाले बुज़ुर्ग दंपति के लिए सहायता"
+  },
+  {
+    "batch": 5,
+    "language": "en",
+    "intent": "girlsEducation",
+    "text": "A girl who worked as a house cleaner wants to study again"
+  },
+  {
+    "batch": 5,
+    "language": "hi",
+    "intent": "girlsEducation",
+    "text": "बेटी के नर्सिंग डिप्लोमा की फीस में सहायता"
+  },
+  {
+    "batch": 5,
+    "language": "hinglish",
+    "intent": "pension",
+    "text": "Koi scheme hai jisme budhape me regular paisa mile"
+  },
+  {
+    "batch": 5,
+    "language": "en",
+    "intent": "pension",
+    "text": "I am 59 and my job ends next year. What income can I plan for?"
+  },
+  {
+    "batch": 5,
+    "language": "hinglish",
+    "intent": "pension",
+    "text": "Papa ke baad maa ko mahina"
+  },
+  {
+    "batch": 5,
+    "language": "hi",
+    "intent": "other",
+    "text": "आज की ख़बरें बताओ"
+  },
+  {
+    "batch": 5,
+    "language": "en",
+    "intent": "health",
+    "text": "Help with thyroid medicines"
+  },
+  {
+    "batch": 5,
+    "language": "hi",
+    "intent": "farming",
+    "text": "बाढ़ के बाद खेत का तालाब दोबारा बनाने में सहायता"
+  },
+  {
+    "batch": 5,
+    "language": "hinglish",
+    "intent": "girlsEducation",
+    "text": "ladkiyo ko sarkar kya deti hai padhne ke liye"
+  },
+  {
+    "batch": 5,
+    "language": "hi",
+    "intent": "housing",
+    "text": "हम हर साल बाढ़ में डूबने वाले नदी किनारे रहते हैं, सुरक्षित घर चाहिए"
+  },
+  {
+    "batch": 5,
+    "language": "hi",
+    "intent": "pension",
+    "text": "बांस का काम करने वालों के लिए पेंशन"
+  },
+  {
+    "batch": 5,
+    "language": "hinglish",
+    "intent": "girlsEducation",
+    "text": "Beti ko engineering ke baad MTech karwana hai, fees"
+  },
+  {
+    "batch": 5,
+    "language": "en",
+    "intent": "girlsEducation",
+    "text": "Fee support for my daughter's nursing diploma"
+  },
+  {
+    "batch": 5,
+    "language": "en",
+    "intent": "farming",
+    "text": "Compensation for rice crop damaged by stem borer"
+  },
+  {
+    "batch": 5,
+    "language": "en",
+    "intent": "health",
+    "text": "Help with my wife's gallbladder stone operation"
+  },
+  {
+    "batch": 5,
+    "language": "hi",
+    "intent": "farming",
+    "text": "तना छेदक से धान की फसल को हुए नुकसान का मुआवज़ा"
+  },
+  {
+    "batch": 5,
+    "language": "hi",
+    "intent": "other",
+    "text": "मैं महीने के 40,000 कमाता हूं, क्या मुझे मुफ्त राशन मिलेगा?"
+  },
+  {
+    "batch": 5,
+    "language": "hi",
+    "intent": "health",
+    "text": "थायरॉइड की दवाइयों में मदद"
+  },
+  {
+    "batch": 5,
+    "language": "hi",
+    "intent": "housing",
+    "text": "पति के छोड़ जाने के बाद मुझे घर कैसे मिले?"
+  },
+  {
+    "batch": 5,
+    "language": "hinglish",
+    "intent": "education",
+    "text": "Bachon ki copy kitab ka kharcha"
+  },
+  {
+    "batch": 5,
+    "language": "en",
+    "intent": "other",
+    "text": "When will the next PM-KISAN instalment come?"
+  },
+  {
+    "batch": 5,
+    "language": "en",
+    "intent": "girlsEducation",
+    "text": "Support for girls to study engineering without paying the full fee"
+  },
+  {
+    "batch": 5,
+    "language": "en",
+    "intent": "education",
+    "text": "Aid for students to buy study material"
+  },
+  {
+    "batch": 5,
+    "language": "hinglish",
+    "intent": "housing",
+    "text": "Gaon me ghar nahi hai bachche sadak pe"
+  },
+  {
+    "batch": 5,
+    "language": "en",
+    "intent": "business",
+    "text": "I want to start a courier service in my town"
+  },
+  {
+    "batch": 5,
+    "language": "hinglish",
+    "intent": "education",
+    "text": "Mere bete ko dance academy me padhana hai, madad"
+  },
+  {
+    "batch": 5,
+    "language": "hi",
+    "intent": "business",
+    "text": "अपने शहर में कूरियर सेवा शुरू करनी है"
+  },
+  {
+    "batch": 5,
+    "language": "en",
+    "intent": "other",
+    "text": "Does Saathi store my voice?"
+  },
+  {
+    "batch": 5,
+    "language": "hinglish",
+    "intent": "housing",
+    "text": "Flat lene ke liye down payment ki madad"
+  },
+  {
+    "batch": 5,
+    "language": "hinglish",
+    "intent": "business",
+    "text": "Bakery ka oven lena hai, loan"
+  },
+  {
+    "batch": 5,
+    "language": "hi",
+    "intent": "pension",
+    "text": "मैं 59 का हूं और अगले साल नौकरी खत्म हो रही है, आमदनी की क्या योजना बनाऊं?"
+  },
+  {
+    "batch": 5,
+    "language": "hinglish",
+    "intent": "other",
+    "text": "Gold price"
+  },
+  {
+    "batch": 5,
+    "language": "hi",
+    "intent": "education",
+    "text": "पढ़ाई की सामग्री खरीदने के लिए छात्रों को सहायता"
+  },
+  {
+    "batch": 5,
+    "language": "hi",
+    "intent": "education",
+    "text": "पत्रकारिता में डिप्लोमा करने के लिए आर्थिक मदद"
+  },
+  {
+    "batch": 5,
+    "language": "hinglish",
+    "intent": "pension",
+    "text": "Safai wale ko 60 ke baad kya milta hai"
+  },
+  {
+    "batch": 5,
+    "language": "hi",
+    "intent": "other",
+    "text": "पीएम किसान की अगली किस्त कब आएगी?"
+  },
+  {
+    "batch": 5,
+    "language": "en",
+    "intent": "housing",
+    "text": "We live on a riverbank that floods every year and need a safer home"
+  },
+  {
+    "batch": 5,
+    "language": "en",
+    "intent": "education",
+    "text": "Financial help to do a diploma in journalism"
+  },
+  {
+    "batch": 5,
+    "language": "hinglish",
+    "intent": "health",
+    "text": "Bete ka dil ka operation hai Delhi me"
+  },
+  {
+    "batch": 5,
+    "language": "en",
+    "intent": "pension",
+    "text": "Support for an old couple with no children in my area"
+  },
+  {
+    "batch": 5,
+    "language": "hinglish",
+    "intent": "girlsEducation",
+    "text": "Meri beti ke college ke paise nahi hain"
+  },
+  {
+    "batch": 5,
+    "language": "en",
+    "intent": "other",
+    "text": "I earn 40,000 a month. Will I get free ration?"
+  },
+  {
+    "batch": 5,
+    "language": "en",
+    "intent": "other",
+    "text": "Tell me today's news"
+  },
+  {
+    "batch": 5,
+    "language": "hi",
+    "intent": "health",
+    "text": "पत्नी के पित्त की पथरी के ऑपरेशन में मदद"
+  },
+  {
+    "batch": 5,
+    "language": "hi",
+    "intent": "business",
+    "text": "हथकरघा शोरूम के लिए फंडिंग"
+  },
+  {
+    "batch": 5,
+    "language": "hinglish",
+    "intent": "business",
+    "text": "Garage kholna hai"
+  },
+  {
+    "batch": 5,
+    "language": "hinglish",
+    "intent": "farming",
+    "text": "Fasal me rog laga hai dawai ka kharcha"
+  },
+  {
+    "batch": 5,
+    "language": "en",
+    "intent": "pension",
+    "text": "pension for bamboo workers"
+  },
+  {
+    "batch": 5,
+    "language": "hi",
+    "intent": "girlsEducation",
+    "text": "लड़कियों को इंजीनियरिंग की पूरी फीस दिए बिना पढ़ने में सहायता"
+  },
+  {
+    "batch": 5,
+    "language": "en",
+    "intent": "business",
+    "text": "Funding for a handloom showroom"
+  },
+  {
+    "batch": 5,
+    "language": "en",
+    "intent": "housing",
+    "text": "How can I get a house after my husband left us?"
+  },
+  {
+    "batch": 5,
+    "language": "hi",
+    "intent": "girlsEducation",
+    "text": "घरों में काम करने वाली लड़की फिर से पढ़ना चाहती है"
+  },
+  {
+    "batch": 5,
+    "language": "hinglish",
+    "intent": "farming",
+    "text": "Kheti ke liye tubewell loan"
+  },
+  {
+    "batch": 5,
+    "language": "hinglish",
+    "intent": "other",
+    "text": "mera naam yojana ki list me aaya"
+  },
+  {
+    "batch": 5,
+    "language": "hinglish",
+    "intent": "health",
+    "text": "Dawai ka kharcha har mahine bahut hai"
+  },
+  {
+    "batch": 5,
+    "language": "hinglish",
+    "intent": "other",
+    "text": "Phone number badalna hai"
+  }
+]

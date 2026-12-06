@@ -4,6 +4,13 @@ const catalogue = require('../catalog');
 const holdout = require('./fixtures/chat-pass14.json');
 const evaluation = require('./fixtures/chat-model-evaluation.json');
 const training = require('../../client/scripts/chat-intent-examples.json');
+const customerTraining = require('../../client/scripts/chat-customer-examples.json');
+const followupTraining = require('../../client/scripts/chat-followup-examples.json');
+const followupEvaluation = require('./fixtures/chat-followup-evaluation.json');
+const secondFollowupTraining = require('../../client/scripts/chat-followup-2-examples.json');
+const secondFollowupEvaluation = require('./fixtures/chat-followup-2-evaluation.json');
+const additionalFollowupTraining = require('../../client/scripts/chat-followup-3-to-5-examples.json');
+const additionalFollowupEvaluation = require('./fixtures/chat-followup-3-to-5-evaluation.json');
 const { assistedReply } = require('../../client/src/assistedHelp.js');
 const { predictChatIntent } = require('../../client/src/chatIntents.js');
 const { helpReply } = require('../../client/src/helpTopics.js');
@@ -12,7 +19,9 @@ const { getText, languages } = require('../../client/src/locales/index.js');
 
 const t = (key) => getText('en', key);
 const search = createSchemeSearch(catalogue, 'en', t);
-const trainedOn = new Set(Object.values(training).flat().map(normalizeSearch));
+const trainingExamples = [training, customerTraining, followupTraining, secondFollowupTraining, additionalFollowupTraining]
+  .flatMap((batch) => Object.values(batch).flat());
+const trainedOn = new Set(trainingExamples.map(normalizeSearch));
 const novel = [
   ['beti ka school kharcha kaise sambhalein', 'girlsEducation'],
   ['बेटी के कॉलेज की फीस में सहायता', 'girlsEducation'],
@@ -66,13 +75,56 @@ test('the original 40 questions remain out of training and keep actionable or sa
   }
 });
 
-test('the training set has 1,064 unique questions and stays separate from the intent benchmark', () => {
-  const examples = Object.values(training).flat();
-  assert.equal(examples.length, 1064);
-  assert.equal(trainedOn.size, examples.length);
+test('the combined training set has 3,162 unique questions and stays separate from the benchmarks', () => {
+  assert.equal(Object.values(customerTraining).flat().length, 900);
+  assert.equal(Object.values(followupTraining).flat().length, 240);
+  assert.equal(Object.values(secondFollowupTraining).flat().length, 239);
+  assert.equal(Object.values(additionalFollowupTraining).flat().length, 719);
+  assert.equal(trainingExamples.length, 3162);
+  assert.equal(trainedOn.size, trainingExamples.length);
   assert.ok(Object.values(training).every((rows) => rows.length === 133));
   for (const [, text] of evaluation) assert.equal(trainedOn.has(normalizeSearch(text)), false, text);
 });
+
+test('the three latest holdouts stay separate and retain the previous model scores', () => {
+  assert.equal(additionalFollowupEvaluation.length, 180);
+  const evaluationKeys = new Set(additionalFollowupEvaluation.map(({ text }) => normalizeSearch(text)));
+  assert.equal(evaluationKeys.size, 180);
+  const previousHoldouts = new Set([...followupEvaluation, ...secondFollowupEvaluation, ...holdout]
+    .map((row) => normalizeSearch(row.text ?? row.q)));
+  for (const [, text] of evaluation) previousHoldouts.add(normalizeSearch(text));
+  for (const key of evaluationKeys) {
+    assert.equal(trainedOn.has(key), false, key);
+    assert.equal(previousHoldouts.has(key), false, key);
+  }
+  for (const [batch, previous] of [[3, 37], [4, 27], [5, 31]]) {
+    const prompts = additionalFollowupEvaluation.filter((row) => row.batch === batch);
+    assert.equal(prompts.length, 60);
+    for (const language of ['en', 'hi', 'hinglish']) {
+      assert.equal(prompts.filter((row) => row.language === language).length, 20);
+    }
+    const correct = prompts.filter(({ intent, text }) => (predictChatIntent(text) ?? 'other') === intent).length;
+    assert.ok(correct >= previous, 'Batch ' + batch + ' scored ' + correct + ' of 60');
+  }
+});
+
+for (const [name, prompts, previousScores] of [
+  ['first follow-up', followupEvaluation, { en: 11, hi: 10, hinglish: 12 }],
+  ['second follow-up', secondFollowupEvaluation, { en: 12, hi: 9, hinglish: 9 }],
+]) {
+  test(name + ' evaluation stays out of training and retains the previous model scores', () => {
+    assert.equal(prompts.length, 60);
+    const evaluationKeys = new Set(prompts.map(({ text }) => normalizeSearch(text)));
+    assert.equal(evaluationKeys.size, 60);
+    for (const key of evaluationKeys) assert.equal(trainedOn.has(key), false, key);
+    for (const [language, previous] of Object.entries(previousScores)) {
+      const localized = prompts.filter((row) => row.language === language);
+      assert.equal(localized.length, 20);
+      const correct = localized.filter(({ intent, text }) => (predictChatIntent(text) ?? 'other') === intent).length;
+      assert.ok(correct >= previous, language + ' scored ' + correct + ' of ' + localized.length);
+    }
+  });
+}
 
 test('the 24-question intent benchmark retains its accuracy and declines all unrelated prompts', () => {
   assert.equal(evaluation.length, 24);

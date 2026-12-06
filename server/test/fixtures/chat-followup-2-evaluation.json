@@ -1,0 +1,362 @@
+[
+  {
+    "language": "en",
+    "text": "Frost killed my potato crop. Is there any relief?",
+    "intent": "farming",
+    "split": "evaluation"
+  },
+  {
+    "language": "en",
+    "text": "Fee waiver options for students from low-income families",
+    "intent": "education",
+    "split": "evaluation"
+  },
+  {
+    "language": "hi",
+    "text": "पाले से आलू की फसल बर्बाद हो गई, कोई राहत?",
+    "intent": "farming",
+    "split": "evaluation"
+  },
+  {
+    "language": "hi",
+    "text": "जलने के मरीज़ का मुफ्त इलाज",
+    "intent": "health",
+    "split": "evaluation"
+  },
+  {
+    "language": "en",
+    "text": "Any cash support for girls who pass class 12?",
+    "intent": "girlsEducation",
+    "split": "evaluation"
+  },
+  {
+    "language": "hi",
+    "text": "पीएम किसान ई-केवाईसी की आख़िरी तारीख क्या है?",
+    "intent": "other",
+    "split": "evaluation"
+  },
+  {
+    "language": "hi",
+    "text": "पिता की कमाई 5 लाख है, क्या मुझे छात्रवृत्ति मिलेगी?",
+    "intent": "other",
+    "split": "evaluation"
+  },
+  {
+    "language": "en",
+    "text": "Subsidy on building a house with a loan",
+    "intent": "housing",
+    "split": "evaluation"
+  },
+  {
+    "language": "hinglish",
+    "text": "Kisan Samman Nidhi ki next kist kab aayegi",
+    "intent": "other",
+    "split": "evaluation"
+  },
+  {
+    "language": "hi",
+    "text": "भतीजी की मेडिकल प्रवेश परीक्षा की तैयारी के लिए सहायता",
+    "intent": "girlsEducation",
+    "split": "evaluation"
+  },
+  {
+    "language": "en",
+    "text": "Mother is 70 with no income. Any government old-age support?",
+    "intent": "pension",
+    "split": "evaluation"
+  },
+  {
+    "language": "hi",
+    "text": "घर के बने नमकीन का कारोबार बढ़ाने में सहायता",
+    "intent": "business",
+    "split": "evaluation"
+  },
+  {
+    "language": "hinglish",
+    "text": "Home loan ka byaj kam karwana hai sarkari scheme se",
+    "intent": "housing",
+    "split": "evaluation"
+  },
+  {
+    "language": "hinglish",
+    "text": "bitcoin kaise kharidte hain",
+    "intent": "other",
+    "split": "evaluation"
+  },
+  {
+    "language": "hinglish",
+    "text": "Chhota restaurant khulwana hai, funding kahan se",
+    "intent": "business",
+    "split": "evaluation"
+  },
+  {
+    "language": "hinglish",
+    "text": "Gaon me akeli budhi maa ke liye monthly madad",
+    "intent": "pension",
+    "split": "evaluation"
+  },
+  {
+    "language": "hinglish",
+    "text": "Saathi chat me meri purani baat dikhegi?",
+    "intent": "other",
+    "split": "evaluation"
+  },
+  {
+    "language": "en",
+    "text": "I am a small shopkeeper and want monthly income after 60",
+    "intent": "pension",
+    "split": "evaluation"
+  },
+  {
+    "language": "hi",
+    "text": "लोन लेकर घर बनाने पर सब्सिडी",
+    "intent": "housing",
+    "split": "evaluation"
+  },
+  {
+    "language": "hinglish",
+    "text": "Meri income 4 lakh hai, kya main PM Awas ke liye eligible hu?",
+    "intent": "other",
+    "split": "evaluation"
+  },
+  {
+    "language": "hi",
+    "text": "पांच लोग किराए के एक कमरे में रहते हैं, अपना घर बनाने में सहायता",
+    "intent": "housing",
+    "split": "evaluation"
+  },
+  {
+    "language": "hinglish",
+    "text": "Girl child ko 12th ke baad cash milta hai kya",
+    "intent": "girlsEducation",
+    "split": "evaluation"
+  },
+  {
+    "language": "en",
+    "text": "Help for my brother to get into a good engineering college",
+    "intent": "education",
+    "split": "evaluation"
+  },
+  {
+    "language": "hi",
+    "text": "कम आय वाले परिवारों के छात्रों के लिए फीस माफी",
+    "intent": "education",
+    "split": "evaluation"
+  },
+  {
+    "language": "hi",
+    "text": "छोटा दुकानदार हूं, 60 के बाद हर महीने आमदनी चाहिए",
+    "intent": "pension",
+    "split": "evaluation"
+  },
+  {
+    "language": "hi",
+    "text": "भाई को अच्छे इंजीनियरिंग कॉलेज में दाखिले में मदद",
+    "intent": "education",
+    "split": "evaluation"
+  },
+  {
+    "language": "en",
+    "text": "Where will I see my saved chat?",
+    "intent": "other",
+    "split": "evaluation"
+  },
+  {
+    "language": "en",
+    "text": "My father earns 5 lakh. Will I get a scholarship?",
+    "intent": "other",
+    "split": "evaluation"
+  },
+  {
+    "language": "hi",
+    "text": "भाई खेत मज़दूर है, उम्र की वजह से काम नहीं कर पाता, आमदनी का क्या साधन है?",
+    "intent": "pension",
+    "split": "evaluation"
+  },
+  {
+    "language": "en",
+    "text": "Loan for a juice cart",
+    "intent": "business",
+    "split": "evaluation"
+  },
+  {
+    "language": "hinglish",
+    "text": "Foreign university me padhne ke liye sarkari scholarship",
+    "intent": "education",
+    "split": "evaluation"
+  },
+  {
+    "language": "en",
+    "text": "What is the gold rate today?",
+    "intent": "other",
+    "split": "evaluation"
+  },
+  {
+    "language": "hi",
+    "text": "बारहवीं पास करने वाली लड़कियों के लिए कोई नकद सहायता?",
+    "intent": "girlsEducation",
+    "split": "evaluation"
+  },
+  {
+    "language": "hinglish",
+    "text": "Kheti ke liye naya pump lena hai, sarkar kuch deti hai?",
+    "intent": "farming",
+    "split": "evaluation"
+  },
+  {
+    "language": "hinglish",
+    "text": "Mere pita 68 ke hain, kuch kama nahi sakte, sarkar kuch deti hai?",
+    "intent": "pension",
+    "split": "evaluation"
+  },
+  {
+    "language": "en",
+    "text": "Five of us live in one rented room. Is there support to build our own home?",
+    "intent": "housing",
+    "split": "evaluation"
+  },
+  {
+    "language": "hinglish",
+    "text": "Ladki ko ITI me admission ke saath stipend milta hai?",
+    "intent": "girlsEducation",
+    "split": "evaluation"
+  },
+  {
+    "language": "en",
+    "text": "Financial aid for knee replacement",
+    "intent": "health",
+    "split": "evaluation"
+  },
+  {
+    "language": "en",
+    "text": "My brother is a farm labourer who can't work because of age. What income support exists?",
+    "intent": "pension",
+    "split": "evaluation"
+  },
+  {
+    "language": "hi",
+    "text": "घुटना बदलवाने के खर्च में आर्थिक सहायता",
+    "intent": "health",
+    "split": "evaluation"
+  },
+  {
+    "language": "hinglish",
+    "text": "Pet ka operation private me bahut mehnga, sarkari madad?",
+    "intent": "health",
+    "split": "evaluation"
+  },
+  {
+    "language": "hinglish",
+    "text": "Bahar se aaye hain, shahar me rehne ka thikana nahi, sarkari ghar?",
+    "intent": "housing",
+    "split": "evaluation"
+  },
+  {
+    "language": "en",
+    "text": "What is the deadline for PM Kisan e-KYC?",
+    "intent": "other",
+    "split": "evaluation"
+  },
+  {
+    "language": "hi",
+    "text": "मां 70 साल की हैं, कोई आमदनी नहीं, सरकारी वृद्धावस्था सहायता?",
+    "intent": "pension",
+    "split": "evaluation"
+  },
+  {
+    "language": "hinglish",
+    "text": "Jungli janwar fasal kha gaye, muavza?",
+    "intent": "farming",
+    "split": "evaluation"
+  },
+  {
+    "language": "en",
+    "text": "A girl from a tribal family wants to do a B.Ed. Is there any aid?",
+    "intent": "girlsEducation",
+    "split": "evaluation"
+  },
+  {
+    "language": "en",
+    "text": "Help buying a power tiller",
+    "intent": "farming",
+    "split": "evaluation"
+  },
+  {
+    "language": "en",
+    "text": "Free treatment for burn patients",
+    "intent": "health",
+    "split": "evaluation"
+  },
+  {
+    "language": "en",
+    "text": "Support for my niece to prepare for medical entrance exams",
+    "intent": "girlsEducation",
+    "split": "evaluation"
+  },
+  {
+    "language": "hi",
+    "text": "जूस का ठेला लगाने के लिए लोन",
+    "intent": "business",
+    "split": "evaluation"
+  },
+  {
+    "language": "hinglish",
+    "text": "College ki fees kam karwane ke liye kya karu",
+    "intent": "education",
+    "split": "evaluation"
+  },
+  {
+    "language": "hi",
+    "text": "पावर टिलर खरीदने में मदद",
+    "intent": "farming",
+    "split": "evaluation"
+  },
+  {
+    "language": "hi",
+    "text": "आदिवासी परिवार की लड़की बी.एड. करना चाहती है, कोई मदद?",
+    "intent": "girlsEducation",
+    "split": "evaluation"
+  },
+  {
+    "language": "en",
+    "text": "Help to grow my homemade snacks business",
+    "intent": "business",
+    "split": "evaluation"
+  },
+  {
+    "language": "hi",
+    "text": "मेरी सेव की हुई चैट कहां दिखेगी?",
+    "intent": "other",
+    "split": "evaluation"
+  },
+  {
+    "language": "hi",
+    "text": "आज सोने का भाव क्या है?",
+    "intent": "other",
+    "split": "evaluation"
+  },
+  {
+    "language": "hinglish",
+    "text": "Mochi hu, buddhe hone par kya hoga, koi scheme?",
+    "intent": "pension",
+    "split": "evaluation"
+  },
+  {
+    "language": "hinglish",
+    "text": "Bete ke dimag ka operation hai, bahut kharcha",
+    "intent": "health",
+    "split": "evaluation"
+  },
+  {
+    "language": "hinglish",
+    "text": "Meri flower shop hai, expand karna hai, kuch scheme?",
+    "intent": "business",
+    "split": "evaluation"
+  },
+  {
+    "language": "hinglish",
+    "text": "Meri saali ki beti ko law karna hai, koi scheme?",
+    "intent": "girlsEducation",
+    "split": "evaluation"
+  }
+]
